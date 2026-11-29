@@ -2,7 +2,9 @@ package web
 
 import (
 	"Projet_DataDex/internal/api"
+	"bytes"
 	"errors"
+	"html/template"
 	"log"
 	"net/http"
 )
@@ -24,5 +26,25 @@ func renderAPIError(w http.ResponseWriter, err error) {
 		http.Error(w, "L'API met trop de temps.", 504)
 	default:
 		http.Error(w, "L'API est indisponible.", 502)
+	}
+}
+
+func afficherPage(w http.ResponseWriter, chemin string, donnees any) {
+	t, err := template.ParseFiles("template/" + chemin)
+	if err != nil {
+		log.Println("Problème avec Parsefiles :", err)
+		http.Error(w, "Un problème est survenu avec notre serveur", http.StatusInternalServerError)
+		return
+	}
+	var tampon bytes.Buffer
+	err = t.Execute(&tampon, donnees)
+	if err != nil {
+		log.Println("Problème avec Execute :", err)
+		http.Error(w, "Un problème est survenu avec notre serveur", http.StatusInternalServerError)
+		return
+	}
+	_, err = tampon.WriteTo(w)
+	if err != nil {
+		log.Println("Problème lors de l'envoi de la page :", err)
 	}
 }
