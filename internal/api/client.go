@@ -44,9 +44,9 @@ func getJson(chemin string, variable any) error {
 	defer resp.Body.Close()
 	switch {
 	case resp.StatusCode == http.StatusNotFound:
-		return ErrNotFound
+		return fmt.Errorf("Problème lors de la requête avec le chemin %s : %w", chemin, ErrNotFound)
 	case resp.StatusCode == http.StatusUnauthorized, resp.StatusCode == http.StatusForbidden:
-		return ErrUnauthorized
+		return fmt.Errorf("Problème lors de la requête avec le chemin %s : %w", chemin, ErrUnauthorized)
 	case resp.StatusCode != http.StatusOK:
 		return fmt.Errorf("Un problème est survenu avec l'API sur le chemin %s : %d", chemin, resp.StatusCode)
 	}
