@@ -2,6 +2,7 @@ package web
 
 import (
 	"net/http"
+	"strconv"
 )
 
 func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
@@ -9,5 +10,15 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		renderAPIError(w, ErreurChargementExercice)
 		return
 	}
-	afficherPage(w, "exercices.html", EnsembleExercices)
+	var listeExercice = EnsembleExercices
+	valeur := r.URL.Query().Get("categorie")
+	if valeur != "" {
+		id, err := strconv.Atoi(valeur)
+		if err != nil {
+			http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+			return
+		}
+		listeExercice = filtrerCategorieExercices(listeExercice, id)
+	}
+	afficherPage(w, "exercices.html", listeExercice)
 }
