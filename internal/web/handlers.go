@@ -14,6 +14,7 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 	valeurCategorie := r.URL.Query().Get("categorie")
 	valeurMateriel := r.URL.Query().Get("materiel")
 	valeurMuscle := r.URL.Query().Get("muscle")
+	valeurRecherche := r.URL.Query().Get("q")
 	if valeurCategorie != "" {
 		id, err := strconv.Atoi(valeurCategorie)
 		if err != nil {
@@ -38,5 +39,6 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		}
 		listeExercice = filtrerMuscleExercices(listeExercice, id)
 	}
+	listeExercice = rechercheExercice(listeExercice, valeurRecherche)
 	afficherPage(w, "exercices.html", listeExercice)
 }
