@@ -8,12 +8,35 @@
     <body>
         <main>
             <h1>Liste des exercices</h1>
-            <ul>
-                <li>Taille : {{len .}}</li>
-                {{range .}}
+            <form action="/exercices" method="GET">
+                <input name="q" value="{{.Recherche}}">
+                <select name="categorie">
+                    <option value="">Toutes les catégories</option>
+                    {{range .ListeCategorie}}
+                    <option value="{{.Id}}" {{if eq .Id $.ValeurCategorie}}selected{{end}}>{{.Name}}</option>
+                    {{end}}
+                </select>
+                <select name="muscle">
+                    <option value="">Tous les muscles</option>
+                    {{range .ListeMuscle}}
+                    <option value="{{.Id}}" {{if eq .Id $.ValeurMuscle}}selected{{end}}>{{.DisplayName}}</option>
+                    {{end}}
+                </select>
+                <select name="materiel">
+                    <option value="">Tout le matériel</option>
+                    {{range .ListeMateriel}}
+                    <option value="{{.Id}}" {{if eq .Id $.ValeurMateriel}}selected{{end}}>{{.Name}}</option>
+                    {{end}}
+                </select>
+                <button type="submit">Valider</button>
+            </form>
+            <ol>
+                {{range .ListeExercice}}
                 <li>{{.Name}}</li>
+                {{else}}
+                <li>Aucun exercice ne correspond</li>
                 {{end}}
-            </ul>
+            </ol>
         </main>
     </body>
 </html>

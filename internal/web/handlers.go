@@ -1,9 +1,21 @@
 package web
 
 import (
+	"Projet_DataDex/internal/api"
 	"net/http"
 	"strconv"
 )
+
+type PageExercices struct {
+	ListeExercice   []api.Exercise
+	ListeMateriel   []api.Equipment
+	ListeMuscle     []api.Muscle
+	ListeCategorie  []api.Category
+	Recherche       string
+	ValeurCategorie int
+	ValeurMuscle    int
+	ValeurMateriel  int
+}
 
 func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 	if ErreurChargementExercice != nil {
@@ -15,30 +27,46 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 	valeurMateriel := r.URL.Query().Get("materiel")
 	valeurMuscle := r.URL.Query().Get("muscle")
 	valeurRecherche := r.URL.Query().Get("q")
+	var idCategorie int
 	if valeurCategorie != "" {
-		id, err := strconv.Atoi(valeurCategorie)
+		var err error
+		idCategorie, err = strconv.Atoi(valeurCategorie)
 		if err != nil {
 			http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
 			return
 		}
-		listeExercice = filtrerCategorieExercices(listeExercice, id)
+		listeExercice = filtrerCategorieExercices(listeExercice, idCategorie)
 	}
+	var idMateriel int
 	if valeurMateriel != "" {
-		id, err := strconv.Atoi(valeurMateriel)
+		var err error
+		idMateriel, err = strconv.Atoi(valeurMateriel)
 		if err != nil {
 			http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
 			return
 		}
-		listeExercice = filtrerMaterielExercices(listeExercice, id)
+		listeExercice = filtrerMaterielExercices(listeExercice, idMateriel)
 	}
+	var idMuscle int
 	if valeurMuscle != "" {
-		id, err := strconv.Atoi(valeurMuscle)
+		var err error
+		idMuscle, err = strconv.Atoi(valeurMuscle)
 		if err != nil {
 			http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
 			return
 		}
-		listeExercice = filtrerMuscleExercices(listeExercice, id)
+		listeExercice = filtrerMuscleExercices(listeExercice, idMuscle)
 	}
 	listeExercice = rechercheExercice(listeExercice, valeurRecherche)
-	afficherPage(w, "exercices.html", listeExercice)
+	donnees := PageExercices{
+		ListeExercice:   listeExercice,
+		ListeMateriel:   EnsembleEquipements,
+		ListeMuscle:     EnsembleMuscles,
+		ListeCategorie:  EnsembleCategories,
+		Recherche:       valeurRecherche,
+		ValeurCategorie: idCategorie,
+		ValeurMuscle:    idMuscle,
+		ValeurMateriel:  idMateriel,
+	}
+	afficherPage(w, "exercices.html", donnees)
 }
