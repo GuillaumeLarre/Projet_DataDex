@@ -7,14 +7,20 @@ import (
 )
 
 type PageExercices struct {
-	ListeExercice   []api.Exercise
-	ListeMateriel   []api.Equipment
-	ListeMuscle     []api.Muscle
-	ListeCategorie  []api.Category
-	Recherche       string
-	ValeurCategorie int
-	ValeurMuscle    int
-	ValeurMateriel  int
+	ListeExercice            []api.Exercise
+	ListeMateriel            []api.Equipment
+	ListeMuscle              []api.Muscle
+	ListeCategorie           []api.Category
+	Recherche                string
+	ValeurCategorie          int
+	ValeurMuscle             int
+	ValeurMateriel           int
+	ValeurParPage            int
+	ValeurNumPage            int
+	ValeurNbTotalPages       int
+	ValeursAutoriseesParPage []int
+	NumeroPagePrecedente     int
+	NumeroPageSuivante       int
 }
 
 func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
@@ -27,6 +33,8 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 	valeurMateriel := r.URL.Query().Get("materiel")
 	valeurMuscle := r.URL.Query().Get("muscle")
 	valeurRecherche := r.URL.Query().Get("q")
+	valeurPage := r.URL.Query().Get("page")
+	valeurParPage := r.URL.Query().Get("parPage")
 	var idCategorie int
 	if valeurCategorie != "" {
 		var err error
@@ -58,15 +66,25 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		listeExercice = filtrerMuscleExercices(listeExercice, idMuscle)
 	}
 	listeExercice = rechercheExercice(listeExercice, valeurRecherche)
+	parPage := validerParPage(valeurParPage)
+	nbTotalPages := calculerNombrePages(len(listeExercice), parPage)
+	numPage := validerPage(valeurPage, nbTotalPages)
+	listeExercice = decouperPage(listeExercice, numPage, parPage)
 	donnees := PageExercices{
-		ListeExercice:   listeExercice,
-		ListeMateriel:   EnsembleEquipements,
-		ListeMuscle:     EnsembleMuscles,
-		ListeCategorie:  EnsembleCategories,
-		Recherche:       valeurRecherche,
-		ValeurCategorie: idCategorie,
-		ValeurMuscle:    idMuscle,
-		ValeurMateriel:  idMateriel,
+		ListeExercice:            listeExercice,
+		ListeMateriel:            EnsembleEquipements,
+		ListeMuscle:              EnsembleMuscles,
+		ListeCategorie:           EnsembleCategories,
+		Recherche:                valeurRecherche,
+		ValeurCategorie:          idCategorie,
+		ValeurMuscle:             idMuscle,
+		ValeurMateriel:           idMateriel,
+		ValeurParPage:            parPage,
+		ValeurNumPage:            numPage,
+		ValeurNbTotalPages:       nbTotalPages,
+		ValeursAutoriseesParPage: valeursAutoriseesParPage,
+		NumeroPagePrecedente:     numPage - 1,
+		NumeroPageSuivante:       numPage + 1,
 	}
 	afficherPage(w, "exercices.html", donnees)
 }
