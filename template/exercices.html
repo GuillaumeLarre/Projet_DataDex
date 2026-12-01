@@ -28,6 +28,11 @@
                     <option value="{{.Id}}" {{if eq .Id $.ValeurMateriel}}selected{{end}}>{{.Name}}</option>
                     {{end}}
                 </select>
+                <select name="parPage">
+                    {{range .ValeursAutoriseesParPage}}
+                    <option value="{{.}}" {{if eq . $.ValeurParPage}}selected{{end}}>{{.}}</option>
+                    {{end}}
+                </select>
                 <button type="submit">Valider</button>
             </form>
             <ol>
@@ -37,6 +42,9 @@
                 <li>Aucun exercice ne correspond</li>
                 {{end}}
             </ol>
+            {{if gt .ValeurNumPage 1}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPagePrecedente}}">Précédente</a>{{end}}
+            {{if ge .ValeurNbTotalPages 1}}<p>Page {{.ValeurNumPage}} sur {{.ValeurNbTotalPages}}</p>{{end}}
+            {{if lt .ValeurNumPage .ValeurNbTotalPages}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPageSuivante}}">Suivante</a>{{end}}
         </main>
     </body>
 </html>
