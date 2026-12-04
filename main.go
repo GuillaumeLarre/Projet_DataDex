@@ -40,8 +40,16 @@ func main() {
 			api.DefinirNomsAffichageMuscle(web.EnsembleExercices[i].MusclesSecondary)
 		}
 	}
+	web.EnsembleIdExercice = api.ConstruireMapIdEtExerciceComplet(web.EnsembleExercices)
+	err = web.ChargerFavoris()
+	if err != nil {
+		log.Println("Problème de chargement des favoris :", err)
+	}
 	mux := http.NewServeMux()
-	mux.HandleFunc("/exercices", web.AfficherListeExercices)
+	mux.HandleFunc("GET /exercices", web.AfficherListeExercices)
+	mux.HandleFunc("GET /favoris", web.AfficherFavoris)
+	mux.HandleFunc("POST /favoris", web.AjouterFavoris)
+	mux.HandleFunc("POST /favoris/{id}/supprimer", web.SupprimerFavoris)
 	err = http.ListenAndServe(":8080", mux)
 	if err != nil {
 		log.Fatal("Problème de lancement du serveur :", err)

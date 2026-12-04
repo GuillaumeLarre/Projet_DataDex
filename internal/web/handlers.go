@@ -2,8 +2,10 @@ package web
 
 import (
 	"Projet_DataDex/internal/api"
+	"log"
 	"net/http"
 	"strconv"
+	"strings"
 )
 
 type PageExercices struct {
@@ -21,6 +23,17 @@ type PageExercices struct {
 	ValeursAutoriseesParPage []int
 	NumeroPagePrecedente     int
 	NumeroPageSuivante       int
+}
+
+type PageFavoris struct {
+	ListeExercice []api.Exercise
+}
+
+func verifierRedirectionValable(chemin string) bool {
+	if !strings.HasPrefix(chemin, "/") || strings.HasPrefix(chemin, "//") || strings.HasPrefix(chemin, `/\`) {
+		return false
+	}
+	return true
 }
 
 func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
@@ -87,4 +100,63 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		NumeroPageSuivante:       numPage + 1,
 	}
 	afficherPage(w, "exercices.html", donnees)
+}
+
+func AjouterFavoris(w http.ResponseWriter, r *http.Request) {
+	idTexte := r.FormValue("id")
+	redirection := r.FormValue("retour")
+	id, err := strconv.Atoi(idTexte)
+	if err != nil {
+		http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+		return
+	}
+	_, existe := EnsembleIdExercice[id]
+	if !existe {
+		http.Error(w, "Veuillez entrer un id d'exercice existant", http.StatusNotFound)
+		return
+	}
+	err = ajoutEtEnregistrementFavoris(id)
+	if err != nil {
+		log.Println("Problème enregistrement du favoris :", err)
+		http.Error(w, "Un problème avec notre serveur est survenu", http.StatusInternalServerError)
+		return
+	}
+	if verifierRedirectionValable(redirection) {
+		http.Redirect(w, r, redirection, http.StatusSeeOther)
+		return
+	}
+	http.Redirect(w, r, "/favoris", http.StatusSeeOther)
+}
+
+func SupprimerFavoris(w http.ResponseWriter, r *http.Request) {
+	idTexte := r.PathValue("id")
+	id, err := strconv.Atoi(idTexte)
+	if err != nil {
+		http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+		return
+	}
+	redirection := r.FormValue("retour")
+	err = supprimerEnregistrementFavoris(id)
+	if err != nil {
+		log.Println("Problème de suppression du favoris :", err)
+		http.Error(w, "Un problème avec notre serveur est survenu", http.StatusInternalServerError)
+		return
+	}
+	if verifierRedirectionValable(redirection) {
+		http.Redirect(w, r, redirection, http.StatusSeeOther)
+		return
+	}
+	http.Redirect(w, r, "/favoris", http.StatusSeeOther)
+}
+
+func AfficherFavoris(w http.ResponseWriter, r *http.Request) {
+	if ErreurChargementExercice != nil {
+		renderAPIError(w, ErreurChargementExercice)
+		return
+	}
+	listeExercices := construireListeFavoris()
+	donnees := PageFavoris{
+		ListeExercice: listeExercices,
+	}
+	afficherPage(w, "favoris.html", donnees)
 }

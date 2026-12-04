@@ -1,6 +1,7 @@
 package web
 
 import (
+	"Projet_DataDex/internal/api"
 	"encoding/json"
 	"errors"
 	"os"
@@ -81,4 +82,18 @@ func ChargerFavoris() error {
 		ensembleFavoris.Id[listeId[i]] = true
 	}
 	return nil
+}
+
+func construireListeFavoris() []api.Exercise {
+	ensembleFavoris.Verrou.Lock()
+	defer ensembleFavoris.Verrou.Unlock()
+	listeId := transformerMapEnSlice()
+	listeExercicesFavoris := []api.Exercise{}
+	for i := 0; i < len(listeId); i++ {
+		exercice, trouve := EnsembleIdExercice[listeId[i]]
+		if trouve {
+			listeExercicesFavoris = append(listeExercicesFavoris, exercice)
+		}
+	}
+	return listeExercicesFavoris
 }
