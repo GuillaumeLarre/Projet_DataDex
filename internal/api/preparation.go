@@ -38,3 +38,11 @@ func DefinirNomsAffichageMuscle(listeMuscle []Muscle) {
 		definirNomAffichageMuscle(&listeMuscle[i])
 	}
 }
+
+func ConstruireMapIdEtExerciceComplet(listeExercice []Exercise) map[int]Exercise {
+	reference := make(map[int]Exercise, len(listeExercice))
+	for i := 0; i < len(listeExercice); i++ {
+		reference[listeExercice[i].Id] = listeExercice[i]
+	}
+	return reference
+}

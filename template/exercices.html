@@ -37,7 +37,19 @@
             </form>
             <ol>
                 {{range .ListeExercice}}
-                <li>{{.Name}}</li>
+                <li>{{.Name}}
+                    {{if index $.ListeFavoris .Id}}
+                    <form action="/favoris/{{.Id}}/supprimer" method="POST">
+                        <input type="hidden" name="retour" value="{{$.UrlActuelle}}">
+                        <button type="submit">Retirer des favoris</button>
+                    </form>
+                    {{else}}
+                    <form action="/favoris" method="POST">
+                        <input type="hidden" name="id" value="{{.Id}}">
+                        <input type="hidden" name="retour" value="{{$.UrlActuelle}}">
+                        <button type="submit">Ajouter aux favoris</button>
+                    </form>
+                    {{end}}</li>
                 {{else}}
                 <li>Aucun exercice ne correspond</li>
                 {{end}}

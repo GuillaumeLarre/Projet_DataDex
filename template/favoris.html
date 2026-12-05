@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <!-- <link rel="stylesheet" href="static/style.css"> -->
+        <title>Test exercices</title>
+    </head>
+    <body>
+        <main>
+            <h1>Liste des exercices favoris</h1>
+            <ol>
+                {{range .ListeExercice}}
+                <li>{{.Name}}
+                    <form action="/favoris/{{.Id}}/supprimer" method="POST">
+                        <input type="hidden" name="retour" value="/favoris">
+                        <button type="submit">Retirer</button>
+                    </form>
+                </li>
+                {{else}}
+                <li>Aucun favoris dans la liste</li>
+                {{end}}
+            </ol>
+        </main>
+    </body>
+</html>

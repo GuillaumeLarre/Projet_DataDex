@@ -9,6 +9,7 @@ import (
 	"net/http"
 )
 
+var EnsembleIdExercice map[int]api.Exercise
 var EnsembleExercices []api.Exercise
 var EnsembleMuscles []api.Muscle
 var EnsembleCategories []api.Category
