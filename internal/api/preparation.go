@@ -12,6 +12,7 @@ func GarderExercicesAvecNomEnAnglais(listeExercices []Exercise) []Exercise {
 		for j := 0; j < len(listeExercices[i].Translations); j++ {
 			if listeExercices[i].Translations[j].Language == langueAnglaise {
 				listeExercices[i].Name = listeExercices[i].Translations[j].Name
+				listeExercices[i].Description = normaliserContenuDescription(listeExercices[i].Translations[j].Description)
 				nouvelleListe = append(nouvelleListe, listeExercices[i])
 				break
 			}

@@ -27,6 +27,12 @@ type PageExercices struct {
 	UrlActuelle              string
 }
 
+type PageDetail struct {
+	Exercice     api.Exercise
+	UrlActuelle  string
+	ListeFavoris map[int]bool
+}
+
 type PageFavoris struct {
 	ListeExercice []api.Exercise
 }
@@ -165,4 +171,30 @@ func AfficherFavoris(w http.ResponseWriter, r *http.Request) {
 		ListeExercice: listeExercices,
 	}
 	afficherPage(w, "favoris.html", donnees)
+}
+
+func AfficherPageDetail(w http.ResponseWriter, r *http.Request) {
+	if ErreurChargementExercice != nil {
+		renderAPIError(w, ErreurChargementExercice)
+		return
+	}
+	idTexte := r.PathValue("id")
+	url := r.URL.RequestURI()
+	id, err := strconv.Atoi(idTexte)
+	if err != nil {
+		http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+		return
+	}
+	exercice, existe := EnsembleIdExercice[id]
+	if !existe {
+		http.Error(w, "Veuillez entrer un id d'exercice existant", http.StatusNotFound)
+		return
+	}
+	listeFavoris := construireCopieListeFavoris()
+	donnees := PageDetail{
+		Exercice:     exercice,
+		UrlActuelle:  url,
+		ListeFavoris: listeFavoris,
+	}
+	afficherPage(w, "detail.html", donnees)
 }

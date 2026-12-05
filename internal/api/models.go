@@ -20,6 +20,7 @@ type Exercise struct {
 	MusclesSecondary []Muscle      `json:"muscles_secondary"`
 	Equipments       []Equipment   `json:"equipment"`
 	Translations     []Translation `json:"translations"`
+	Description      []string      `json:"-"`
 }
 
 type Category struct {

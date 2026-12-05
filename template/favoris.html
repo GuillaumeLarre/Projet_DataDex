@@ -10,7 +10,7 @@
             <h1>Liste des exercices favoris</h1>
             <ol>
                 {{range .ListeExercice}}
-                <li>{{.Name}}
+                <li><a href="/exercices/{{.Id}}">{{.Name}}</a>
                     <form action="/favoris/{{.Id}}/supprimer" method="POST">
                         <input type="hidden" name="retour" value="/favoris">
                         <button type="submit">Retirer</button>
