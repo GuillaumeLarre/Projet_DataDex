@@ -97,3 +97,132 @@ footer a {
     text-decoration: none;
     color: var(--couleur-texte-discret);
 }
+
+main {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 88px 32px 80px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+}
+
+h1 {
+    font-size: 72px;
+    line-height: 0.95;
+    font-weight: 700;
+}
+
+h1 span {
+    color: var(--couleur-accent);
+}
+
+.accroche {
+    max-width: 620px;
+    font-size: 19px;
+    color: var(--couleur-texte-secondaire);
+}
+
+.boutons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.bouton-principal {
+    background-color: var(--couleur-accent);
+    color: var(--couleur-fond);
+    padding: 16px 28px;
+    font-family: var(--police-titres);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+}
+
+.bouton-principal:hover {
+	color: var(--couleur-fond);
+	background-color: var(--couleur-accent-survol);
+}
+
+.bouton-secondaire {
+    border: 2px solid var(--couleur-texte-principal);
+    color: var(--couleur-texte-principal);
+    padding: 14px 26px;
+    font-family: var(--police-titres);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+}
+
+.bouton-secondaire:hover {
+	color: var(--couleur-texte-principal);
+	background-color: var(--couleur-bordure);
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.statistiques {
+    display:flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding: 28px 0px;
+    border-top: 2px solid var(--couleur-accent);
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.chiffre {
+    font-family: var(--police-titres);
+    font-weight: 700;
+    font-size: 44px;
+    color: var(--couleur-titre);
+}
+
+.legende {
+    font-size: 14px;
+    color: var(--couleur-texte-discret);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+}
+
+.carte {
+    background-color: var(--couleur-fond-carte);
+    padding: 28px;
+    display: flex;;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.numero {
+    font-family: var(--police-titres);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--couleur-accent);
+}
+
+.carte h2 {
+    font-size: 26px;
+}
+
+.texte-carte {
+    color: var(--couleur-texte-secondaire);
+    font-size: 15px;
+}

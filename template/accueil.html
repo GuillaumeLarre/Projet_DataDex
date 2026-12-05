@@ -7,31 +7,43 @@
     <body>
         {{template "header" .}}
         <main>
-            <h1>La référence des exercices de musculation</h1>
-            <p>Une tonne d'exercices à portée de main. Filtrez par muscle, par matériel, trouvez le mouvement qui vous correspond, et construisez votre liste.</p>
-            <a href="/exercices">Parcourir les exercices</a>
-            <a href="/favoris">Mes favoris</a>
-            <div>
-                <p>{{.NombreExercices}} exercices</p>
-                <p>{{.NombreCategories}} catégories</p>
-                <p>{{.NombreMuscles}} muscles</p>
-                <p>{{.NombreMateriel}} types de matériel</p>
-            </div>
+            <section class="hero">
+                <h1><span>La référence</span> des exercices de musculation</h1>
+                <p class="accroche">Une tonne d'exercices à portée de main. Filtrez par muscle, par matériel, trouvez le mouvement qui vous correspond, et construisez votre liste.</p>
+                <div class="boutons">
+                    <a class="bouton-principal" href="/exercices">Parcourir les exercices</a>
+                    <a class="bouton-secondaire" href="/favoris">Mes favoris</a>
+                </div>
+            </section>
+            <section class="statistiques">
+                <div class="stat">
+                    <span class="chiffre">{{.NombreExercices}}</span><span class="legende">exercices</span>
+                </div>
+                <div class="stat">
+                    <span class="chiffre">{{.NombreCategories}}</span><span class="legende">catégories</span>
+                </div>
+                <div class="stat">
+                    <span class="chiffre">{{.NombreMuscles}}</span><span class="legende">muscles</span>
+                </div>
+                <div class="stat">
+                    <span class="chiffre">{{.NombreMateriel}}</span><span class="legende">types de matériel</span>
+                </div>
+            </section>
             <div class="cards">
                 <div class="carte">
-                    <p>01</p>
+                    <p class="numero">01</p>
                     <h2>Rechercher</h2>
-                    <p>Un nom, un muscle, un matériel : tapez, trouvez.</p>
+                    <p class="texte-carte">Un nom, un muscle, un matériel : tapez, trouvez.</p>
                 </div>
                 <div class="carte">
-                    <p>02</p>
+                    <p class="numero">02</p>
                     <h2>Filtrer</h2>
-                    <p>Catégorie, muscle principal, matériel : ciblez votre séance.</p>
+                    <p class="texte-carte">Catégorie, muscle principal, matériel : ciblez votre séance.</p>
                 </div>
                 <div class="carte">
-                    <p>03</p>
+                    <p class="numero">03</p>
                     <h2>Favoris</h2>
-                    <p>Un clic pour garder un exercice, un clic pour le retrouver.</p>
+                    <p class="texte-carte">Un clic pour garder un exercice, un clic pour le retrouver.</p>
                 </div>
             </div>
         </main>
