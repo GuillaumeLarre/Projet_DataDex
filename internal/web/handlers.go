@@ -68,7 +68,7 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		var err error
 		idCategorie, err = strconv.Atoi(valeurCategorie)
 		if err != nil {
-			http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+			afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
 			return
 		}
 		listeExercice = filtrerCategorieExercices(listeExercice, idCategorie)
@@ -78,7 +78,7 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		var err error
 		idMateriel, err = strconv.Atoi(valeurMateriel)
 		if err != nil {
-			http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+			afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
 			return
 		}
 		listeExercice = filtrerMaterielExercices(listeExercice, idMateriel)
@@ -88,7 +88,7 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		var err error
 		idMuscle, err = strconv.Atoi(valeurMuscle)
 		if err != nil {
-			http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+			afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
 			return
 		}
 		listeExercice = filtrerMuscleExercices(listeExercice, idMuscle)
@@ -126,18 +126,18 @@ func AjouterFavoris(w http.ResponseWriter, r *http.Request) {
 	redirection := r.FormValue("retour")
 	id, err := strconv.Atoi(idTexte)
 	if err != nil {
-		http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+		afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
 		return
 	}
 	_, existe := EnsembleIdExercice[id]
 	if !existe {
-		http.Error(w, "Veuillez entrer un id d'exercice existant", http.StatusNotFound)
+		afficherErreur(w, "Veuillez entrer un id d'exercice existant", http.StatusNotFound)
 		return
 	}
 	err = ajoutEtEnregistrementFavoris(id)
 	if err != nil {
 		log.Println("Problème enregistrement du favoris :", err)
-		http.Error(w, "Un problème avec notre serveur est survenu", http.StatusInternalServerError)
+		afficherErreur(w, "Un problème avec notre serveur est survenu", http.StatusInternalServerError)
 		return
 	}
 	if verifierRedirectionValable(redirection) {
@@ -151,14 +151,14 @@ func SupprimerFavoris(w http.ResponseWriter, r *http.Request) {
 	idTexte := r.PathValue("id")
 	id, err := strconv.Atoi(idTexte)
 	if err != nil {
-		http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+		afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
 		return
 	}
 	redirection := r.FormValue("retour")
 	err = supprimerEnregistrementFavoris(id)
 	if err != nil {
 		log.Println("Problème de suppression du favoris :", err)
-		http.Error(w, "Un problème avec notre serveur est survenu", http.StatusInternalServerError)
+		afficherErreur(w, "Un problème avec notre serveur est survenu", http.StatusInternalServerError)
 		return
 	}
 	if verifierRedirectionValable(redirection) {
@@ -189,12 +189,12 @@ func AfficherPageDetail(w http.ResponseWriter, r *http.Request) {
 	url := r.URL.RequestURI()
 	id, err := strconv.Atoi(idTexte)
 	if err != nil {
-		http.Error(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+		afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
 		return
 	}
 	exercice, existe := EnsembleIdExercice[id]
 	if !existe {
-		http.Error(w, "Veuillez entrer un id d'exercice existant", http.StatusNotFound)
+		afficherErreur(w, "Veuillez entrer un id d'exercice existant", http.StatusNotFound)
 		return
 	}
 	listeFavoris := construireCopieListeFavoris()
@@ -222,4 +222,8 @@ func AfficherPageAccueil(w http.ResponseWriter, r *http.Request) {
 
 func AfficherPageApropos(w http.ResponseWriter, r *http.Request) {
 	afficherPage(w, "apropos.html", nil)
+}
+
+func AfficherPageIntrouvable(w http.ResponseWriter, r *http.Request) {
+	afficherErreur(w, "Page introuvable", http.StatusNotFound)
 }
