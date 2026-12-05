@@ -16,17 +16,22 @@ var EnsembleCategories []api.Category
 var EnsembleEquipements []api.Equipment
 var ErreurChargementExercice error
 
+type PageErreur struct {
+	Code    int
+	Message string
+}
+
 func renderAPIError(w http.ResponseWriter, err error) {
 	log.Println("erreur API :", err)
 	switch {
 	case errors.Is(err, api.ErrNotFound):
-		http.Error(w, "Cette ressource n'existe pas.", 404)
+		afficherErreur(w, "Cette ressource n'existe pas.", 404)
 	case errors.Is(err, api.ErrUnauthorized):
-		http.Error(w, "L'API refuse notre accès.", 502)
+		afficherErreur(w, "L'API refuse notre accès.", 502)
 	case api.IsTimeout(err):
-		http.Error(w, "L'API met trop de temps.", 504)
+		afficherErreur(w, "L'API met trop de temps.", 504)
 	default:
-		http.Error(w, "L'API est indisponible.", 502)
+		afficherErreur(w, "L'API est indisponible.", 502)
 	}
 }
 
@@ -34,16 +39,41 @@ func afficherPage(w http.ResponseWriter, chemin string, donnees any) {
 	t, err := template.ParseFiles("template/" + chemin)
 	if err != nil {
 		log.Println("Problème avec Parsefiles :", err)
-		http.Error(w, "Un problème est survenu avec notre serveur", http.StatusInternalServerError)
+		afficherErreur(w, "Un problème est survenu avec notre serveur", http.StatusInternalServerError)
 		return
 	}
 	var tampon bytes.Buffer
 	err = t.Execute(&tampon, donnees)
 	if err != nil {
 		log.Println("Problème avec Execute :", err)
+		afficherErreur(w, "Un problème est survenu avec notre serveur", http.StatusInternalServerError)
+		return
+	}
+	_, err = tampon.WriteTo(w)
+	if err != nil {
+		log.Println("Problème lors de l'envoi de la page :", err)
+	}
+}
+
+func afficherErreur(w http.ResponseWriter, message string, code int) {
+	t, err := template.ParseFiles("template/erreur.html")
+	if err != nil {
+		log.Println("Problème avec Parsefiles :", err)
 		http.Error(w, "Un problème est survenu avec notre serveur", http.StatusInternalServerError)
 		return
 	}
+	var tampon bytes.Buffer
+	donnees := PageErreur{
+		Code:    code,
+		Message: message,
+	}
+	err = t.Execute(&tampon, donnees)
+	if err != nil {
+		log.Println("Problème avec Execute :", err)
+		http.Error(w, "Un problème est survenu avec notre serveur", http.StatusInternalServerError)
+		return
+	}
+	w.WriteHeader(code)
 	_, err = tampon.WriteTo(w)
 	if err != nil {
 		log.Println("Problème lors de l'envoi de la page :", err)
