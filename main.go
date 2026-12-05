@@ -47,6 +47,7 @@ func main() {
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /exercices", web.AfficherListeExercices)
+	mux.HandleFunc("GET /exercices/{id}", web.AfficherPageDetail)
 	mux.HandleFunc("GET /favoris", web.AfficherFavoris)
 	mux.HandleFunc("POST /favoris", web.AjouterFavoris)
 	mux.HandleFunc("POST /favoris/{id}/supprimer", web.SupprimerFavoris)

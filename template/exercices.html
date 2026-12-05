@@ -37,7 +37,7 @@
             </form>
             <ol>
                 {{range .ListeExercice}}
-                <li>{{.Name}}
+                <li><a href="/exercices/{{.Id}}">{{.Name}}</a>
                     {{if index $.ListeFavoris .Id}}
                     <form action="/favoris/{{.Id}}/supprimer" method="POST">
                         <input type="hidden" name="retour" value="{{$.UrlActuelle}}">
