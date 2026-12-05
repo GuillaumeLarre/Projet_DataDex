@@ -1,20 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
-        <meta charset="utf-8">
-        <!-- <link rel="stylesheet" href="static/style.css"> -->
+        {{template "head-commun" .}}
         <title>Accueil</title>
     </head>
     <body>
-        <header>
-            <nav>
-                <span>FIT</span>
-                <a href="/">Accueil</a>
-                <a href="/exercices">Exercices</a>
-                <a href="/favoris">Favoris</a>
-                <a href="/apropos">À propos</a>
-            </nav>
-        </header>
+        {{template "header" .}}
         <main>
             <h1>La référence des exercices de musculation</h1>
             <p>Une tonne d'exercices à portée de main. Filtrez par muscle, par matériel, trouvez le mouvement qui vous correspond, et construisez votre liste.</p>
@@ -44,9 +35,6 @@
                 </div>
             </div>
         </main>
-        <footer>
-            <p>FIT - Données fournies par l'API wger</p>
-            <a href="/apropos">À propos du projet</a>
-        </footer>
+        {{template "footer" .}}
     </body>
 </html>

@@ -1,28 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
-        <meta charset="utf-8">
-        <!-- <link rel="stylesheet" href="static/style.css"> -->
+        {{template "head-commun" .}}
         <title>Erreur {{.Code}}</title>
     </head>
     <body>
-        <header>
-            <nav>
-                <span>FIT</span>
-                <a href="/">Accueil</a>
-                <a href="/exercices">Exercices</a>
-                <a href="/favoris">Favoris</a>
-                <a href="/apropos">À propos</a>
-            </nav>
-        </header>
+        {{template "header" .}}
         <main>
            <h1>{{.Code}}</h1>
            <p>{{.Message}}</p>
            <p><a href="/">Retour vers l'accueil</a></p>
         </main>
-        <footer>
-            <p>FIT - Données fournies par l'API wger</p>
-            <a href="/apropos">À propos du projet</a>
-        </footer>
+        {{template "footer" .}}
     </body>
 </html>

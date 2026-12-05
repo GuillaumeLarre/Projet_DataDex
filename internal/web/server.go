@@ -36,7 +36,7 @@ func renderAPIError(w http.ResponseWriter, err error) {
 }
 
 func afficherPage(w http.ResponseWriter, chemin string, donnees any) {
-	t, err := template.ParseFiles("template/" + chemin)
+	t, err := template.ParseFiles("template/"+chemin, "layout/layout.html")
 	if err != nil {
 		log.Println("Problème avec Parsefiles :", err)
 		afficherErreur(w, "Un problème est survenu avec notre serveur", http.StatusInternalServerError)
@@ -56,7 +56,7 @@ func afficherPage(w http.ResponseWriter, chemin string, donnees any) {
 }
 
 func afficherErreur(w http.ResponseWriter, message string, code int) {
-	t, err := template.ParseFiles("template/erreur.html")
+	t, err := template.ParseFiles("template/erreur.html", "layout/layout.html")
 	if err != nil {
 		log.Println("Problème avec Parsefiles :", err)
 		http.Error(w, "Un problème est survenu avec notre serveur", http.StatusInternalServerError)

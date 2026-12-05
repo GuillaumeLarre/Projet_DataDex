@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
-        <meta charset="utf-8">
-        <!-- <link rel="stylesheet" href="static/style.css"> -->
-        <title>Test exercices</title>
+        {{template "head-commun" .}}
+        <title>Exercices</title>
     </head>
     <body>
+        {{template "header" .}}
         <main>
             <h1>Liste des exercices</h1>
             <form action="/exercices" method="GET">
@@ -58,5 +58,6 @@
             {{if ge .ValeurNbTotalPages 1}}<p>Page {{.ValeurNumPage}} sur {{.ValeurNbTotalPages}}</p>{{end}}
             {{if lt .ValeurNumPage .ValeurNbTotalPages}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPageSuivante}}">Suivante</a>{{end}}
         </main>
+        {{template "footer" .}}
     </body>
 </html>

@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
-        <meta charset="utf-8">
-        <!-- <link rel="stylesheet" href="static/style.css"> -->
-        <title>Test exercices</title>
+        {{template "head-commun" .}}
+        <title>{{.Exercice.Name}}</title>
     </head>
     <body>
+        {{template "header" .}}
         <main>
-            <h1><a href="/exercices/{{.Exercice.Id}}">{{.Exercice.Name}}</a></h1>
+            <h1>{{.Exercice.Name}}</h1>
             <h2>Catégorie : {{.Exercice.Category.Name}}</h2>
             <h2>Muscles principaux :</h2>
             <ul>
@@ -51,5 +51,6 @@
                 {{end}}
             <p><a href="/exercices">Retour vers les exercices</a></p>
         </main>
+        {{template "footer" .}}
     </body>
 </html>

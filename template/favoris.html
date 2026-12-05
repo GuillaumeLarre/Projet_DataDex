@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
-        <meta charset="utf-8">
-        <!-- <link rel="stylesheet" href="static/style.css"> -->
-        <title>Test exercices</title>
+        {{template "head-commun" .}}
+        <title>Favoris</title>
     </head>
     <body>
+        {{template "header" .}}
         <main>
             <h1>Liste des exercices favoris</h1>
             <ol>
@@ -21,5 +21,6 @@
                 {{end}}
             </ol>
         </main>
+        {{template "footer" .}}
     </body>
 </html>
