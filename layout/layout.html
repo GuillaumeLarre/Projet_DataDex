@@ -1,23 +1,30 @@
 {{define "head-commun"}}
 <meta charset="utf-8">
-<!-- <link rel="stylesheet" href="static/style.css"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/style.css">
 {{end}}
 
 {{define "header"}}
 <header>
     <nav>
-        <span>FIT</span>
-        <a href="/">Accueil</a>
-        <a href="/exercices">Exercices</a>
-        <a href="/favoris">Favoris</a>
-        <a href="/apropos">À propos</a>
+        <span class="logo">FIT</span>
+        <div class="liens">
+            <a href="/">Accueil</a>
+            <a href="/exercices">Exercices</a>
+            <a href="/favoris">Favoris</a>
+            <a href="/apropos">À propos</a>
+        </div>
     </nav>
 </header>
 {{end}}
 
 {{define "footer"}}
 <footer>
-    <p>FIT - Données fournies par l'API wger</p>
-    <a href="/apropos">À propos du projet</a>
+    <div class="bas-de-page">
+        <p>FIT - Données fournies par l'API wger</p>
+        <a href="/apropos">À propos du projet</a>
+    </div>
 </footer>
 {{end}}

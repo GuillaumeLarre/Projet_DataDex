@@ -54,6 +54,7 @@ func main() {
 	mux.HandleFunc("GET /favoris", web.AfficherFavoris)
 	mux.HandleFunc("POST /favoris", web.AjouterFavoris)
 	mux.HandleFunc("POST /favoris/{id}/supprimer", web.SupprimerFavoris)
+	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 	err = http.ListenAndServe(":8080", mux)
 	if err != nil {
 		log.Fatal("Problème de lancement du serveur :", err)

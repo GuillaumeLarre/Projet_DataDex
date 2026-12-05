@@ -1,0 +1,99 @@
+:root {
+	--couleur-fond: #111111;
+    --couleur-fond-carte: #1C1C1C;
+    --couleur-bordure: #2A2A2A;
+    --couleur-accent : #D4F53C;
+    --couleur-accent-survol: #E6FA84;
+    --couleur-titre: #FFFFFF;
+    --couleur-texte-principal: #F2F2F2;
+    --couleur-texte-secondaire: #C8C8C8;
+    --couleur-texte-discret: #B0B0B0;
+    --police-texte-courant: 'Inter', -apple-system, sans-serif;
+    --police-titres: 'Oswald', sans-serif;
+}
+
+* {
+	margin: 0;
+}
+
+body {
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte-principal);
+    font-family: var(--police-texte-courant);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--police-titres);
+    color: var(--couleur-titre);
+    text-transform: uppercase;
+}
+
+a {
+    color: var(--couleur-accent);
+}
+
+nav a {
+    font-family: var(--police-titres);
+    font-weight: 500;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--couleur-texte-discret);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--couleur-accent-survol);
+}
+
+nav {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+}
+
+.liens {
+    display: flex;
+    gap: 28px;
+}
+
+header {
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.logo {
+    text-transform: uppercase;
+    font-family: var(--police-titres);
+    font-weight: bold;
+    font-size : 24px;
+    color: var(--couleur-accent);
+    letter-spacing: 0.04em;
+}
+
+footer {
+    border-top: 1px solid var(--couleur-bordure);
+}
+
+
+.bas-de-page {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 14px;
+    color: var(--couleur-texte-discret);
+    gap: 12px;
+}
+
+footer a {
+    text-decoration: none;
+    color: var(--couleur-texte-discret);
+}
