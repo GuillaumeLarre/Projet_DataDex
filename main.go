@@ -46,6 +46,8 @@ func main() {
 		log.Println("Problème de chargement des favoris :", err)
 	}
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /{$}", web.AfficherPageAccueil)
+	mux.HandleFunc("GET /apropos", web.AfficherPageApropos)
 	mux.HandleFunc("GET /exercices", web.AfficherListeExercices)
 	mux.HandleFunc("GET /exercices/{id}", web.AfficherPageDetail)
 	mux.HandleFunc("GET /favoris", web.AfficherFavoris)

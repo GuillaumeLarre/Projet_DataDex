@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <!-- <link rel="stylesheet" href="static/style.css"> -->
+        <title>Accueil</title>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <span>FIT</span>
+                <a href="/">Accueil</a>
+                <a href="/exercices">Exercices</a>
+                <a href="/favoris">Favoris</a>
+                <a href="/apropos">À propos</a>
+            </nav>
+        </header>
+        <main>
+            <h1>La référence des exercices de musculation</h1>
+            <p>Une tonne d'exercices à portée de main. Filtrez par muscle, par matériel, trouvez le mouvement qui vous correspond, et construisez votre liste.</p>
+            <a href="/exercices">Parcourir les exercices</a>
+            <a href="/favoris">Mes favoris</a>
+            <div>
+                <p>{{.NombreExercices}} exercices</p>
+                <p>{{.NombreCategories}} catégories</p>
+                <p>{{.NombreMuscles}} muscles</p>
+                <p>{{.NombreMateriel}} types de matériel</p>
+            </div>
+            <div class="cards">
+                <div class="carte">
+                    <p>01</p>
+                    <h2>Rechercher</h2>
+                    <p>Un nom, un muscle, un matériel : tapez, trouvez.</p>
+                </div>
+                <div class="carte">
+                    <p>02</p>
+                    <h2>Filtrer</h2>
+                    <p>Catégorie, muscle principal, matériel : ciblez votre séance.</p>
+                </div>
+                <div class="carte">
+                    <p>03</p>
+                    <h2>Favoris</h2>
+                    <p>Un clic pour garder un exercice, un clic pour le retrouver.</p>
+                </div>
+            </div>
+        </main>
+        <footer>
+            <p>FIT - Données fournies par l'API wger</p>
+            <a href="/apropos">À propos du projet</a>
+        </footer>
+    </body>
+</html>
