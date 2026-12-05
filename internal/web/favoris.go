@@ -97,3 +97,13 @@ func construireListeFavoris() []api.Exercise {
 	}
 	return listeExercicesFavoris
 }
+
+func construireCopieListeFavoris() map[int]bool {
+	copieFavoris := make(map[int]bool)
+	ensembleFavoris.Verrou.Lock()
+	defer ensembleFavoris.Verrou.Unlock()
+	for id, valeur := range ensembleFavoris.Id {
+		copieFavoris[id] = valeur
+	}
+	return copieFavoris
+}
