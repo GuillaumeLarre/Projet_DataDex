@@ -37,6 +37,13 @@ type PageFavoris struct {
 	ListeExercice []api.Exercise
 }
 
+type PageAccueil struct {
+	NombreExercices  int
+	NombreCategories int
+	NombreMuscles    int
+	NombreMateriel   int
+}
+
 func verifierRedirectionValable(chemin string) bool {
 	if !strings.HasPrefix(chemin, "/") || strings.HasPrefix(chemin, "//") || strings.HasPrefix(chemin, `/\`) {
 		return false
@@ -197,4 +204,22 @@ func AfficherPageDetail(w http.ResponseWriter, r *http.Request) {
 		ListeFavoris: listeFavoris,
 	}
 	afficherPage(w, "detail.html", donnees)
+}
+
+func AfficherPageAccueil(w http.ResponseWriter, r *http.Request) {
+	if ErreurChargementExercice != nil {
+		renderAPIError(w, ErreurChargementExercice)
+		return
+	}
+	donnees := PageAccueil{
+		NombreExercices:  len(EnsembleExercices),
+		NombreCategories: len(EnsembleCategories),
+		NombreMuscles:    len(EnsembleMuscles),
+		NombreMateriel:   len(EnsembleEquipements),
+	}
+	afficherPage(w, "accueil.html", donnees)
+}
+
+func AfficherPageApropos(w http.ResponseWriter, r *http.Request) {
+	afficherPage(w, "apropos.html", nil)
 }
