@@ -9,54 +9,87 @@
         <main>
             <h1>Liste des exercices</h1>
             <form action="/exercices" method="GET">
-                <input name="q" value="{{.Recherche}}">
-                <select name="categorie">
-                    <option value="">Toutes les catégories</option>
-                    {{range .ListeCategorie}}
-                    <option value="{{.Id}}" {{if eq .Id $.ValeurCategorie}}selected{{end}}>{{.Name}}</option>
-                    {{end}}
-                </select>
-                <select name="muscle">
-                    <option value="">Tous les muscles</option>
-                    {{range .ListeMuscle}}
-                    <option value="{{.Id}}" {{if eq .Id $.ValeurMuscle}}selected{{end}}>{{.DisplayName}}</option>
-                    {{end}}
-                </select>
-                <select name="materiel">
-                    <option value="">Tout le matériel</option>
-                    {{range .ListeMateriel}}
-                    <option value="{{.Id}}" {{if eq .Id $.ValeurMateriel}}selected{{end}}>{{.Name}}</option>
-                    {{end}}
-                </select>
-                <select name="parPage">
-                    {{range .ValeursAutoriseesParPage}}
-                    <option value="{{.}}" {{if eq . $.ValeurParPage}}selected{{end}}>{{.}}</option>
-                    {{end}}
-                </select>
-                <button type="submit">Valider</button>
+                <div class="ligne-recherche">
+                    <label>Rechercher un exercice
+                        <input name="q" value="{{.Recherche}}">
+                    </label>
+                    <button type="submit">Rechercher</button>
+                </div>
+                <div class="ligne-filtre">
+                    <label class="filtre">Catégorie
+                        <select name="categorie">
+                            <option value="">Toutes les catégories</option>
+                            {{range .ListeCategorie}}
+                            <option value="{{.Id}}" {{if eq .Id $.ValeurCategorie}}selected{{end}}>{{.Name}}</option>
+                            {{end}}
+                        </select>
+                    </label>
+                    <label class="filtre">Muscle
+                        <select name="muscle">
+                            <option value="">Tous les muscles</option>
+                            {{range .ListeMuscle}}
+                            <option value="{{.Id}}" {{if eq .Id $.ValeurMuscle}}selected{{end}}>{{.DisplayName}}</option>
+                            {{end}}
+                        </select>
+                    </label>
+                    <label class="filtre">Matériel
+                        <select name="materiel">
+                            <option value="">Tout le matériel</option>
+                            {{range .ListeMateriel}}
+                            <option value="{{.Id}}" {{if eq .Id $.ValeurMateriel}}selected{{end}}>{{.Name}}</option>
+                            {{end}}
+                        </select>
+                    </label>
+                    <input type="hidden" name="parPage" value="{{.ValeurParPage}}">
+                    <a href="/exercices">Réinitialiser les filtres</a>
+                </div>
             </form>
-            <ol>
+            <div class="barre-resultats">
+                <p>{{.NombreResultats}} {{if gt .NombreResultats 1}}exercices trouvés{{else}}exercice trouvé{{end}}</p>
+                <div class="exos-pages">
+                    <p>Exos par page</p>
+                    {{range .ValeursAutoriseesParPage}}
+                    <a href="/exercices?q={{$.Recherche}}&categorie={{$.ValeurCategorie}}&muscle={{$.ValeurMuscle}}&materiel={{$.ValeurMateriel}}&parPage={{.}}" {{if eq . $.ValeurParPage}}class="actif" aria-current="true"{{end}}>{{.}}</a>
+                    {{end}}
+                </div>
+            </div>
+            <ol class="grille-exercices">
                 {{range .ListeExercice}}
-                <li><a href="/exercices/{{.Id}}">{{.Name}}</a>
-                    {{if index $.ListeFavoris .Id}}
+                <li class="carte-exercice">
+                    <div class="carte-haut">
+                        <span class="categorie">{{.Category.Name}}</span>
+                        {{if index $.ListeFavoris .Id}}
                     <form action="/favoris/{{.Id}}/supprimer" method="POST">
                         <input type="hidden" name="retour" value="{{$.UrlActuelle}}">
-                        <button type="submit">Retirer des favoris</button>
+                        <button type="submit" aria-label="Retirer des favoris"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path>
+                        </svg></button>
                     </form>
                     {{else}}
                     <form action="/favoris" method="POST">
                         <input type="hidden" name="id" value="{{.Id}}">
                         <input type="hidden" name="retour" value="{{$.UrlActuelle}}">
-                        <button type="submit">Ajouter aux favoris</button>
+                        <button type="submit" aria-label="Ajouter aux favoris"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path>
+                        </svg></button>
                     </form>
-                    {{end}}</li>
-                {{else}}
+                    {{end}}
+                    </div>
+                    <a href="/exercices/{{.Id}}">{{.Name}}</a>
+                    <div class="carte-bas">
+                        <span class="muscle">{{range $i, $muscle := .Muscles}}{{if $i}}, {{end}}{{$muscle.DisplayName}}{{end}}</span>
+                        <span class="materiel">{{range $i, $equipement := .Equipments}}{{if $i}}, {{end}}{{$equipement.Name}}{{end}}</span>
+                    </div>
+                </li>
+                {{else}}        
                 <li>Aucun exercice ne correspond</li>
                 {{end}}
             </ol>
-            {{if gt .ValeurNumPage 1}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPagePrecedente}}">Précédente</a>{{end}}
-            {{if ge .ValeurNbTotalPages 1}}<p>Page {{.ValeurNumPage}} sur {{.ValeurNbTotalPages}}</p>{{end}}
-            {{if lt .ValeurNumPage .ValeurNbTotalPages}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPageSuivante}}">Suivante</a>{{end}}
+            <nav aria-label="Pagination">
+                {{if gt .ValeurNumPage 1}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPagePrecedente}}">Précédente</a>{{end}}
+                {{if ge .ValeurNbTotalPages 1}}<p>Page {{.ValeurNumPage}} sur {{.ValeurNbTotalPages}}</p>{{end}}
+                {{if lt .ValeurNumPage .ValeurNbTotalPages}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPageSuivante}}">Suivante</a>{{end}}
+            </nav>
         </main>
         {{template "footer" .}}
     </body>

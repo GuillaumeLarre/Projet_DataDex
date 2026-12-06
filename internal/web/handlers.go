@@ -25,6 +25,7 @@ type PageExercices struct {
 	NumeroPageSuivante       int
 	ListeFavoris             map[int]bool
 	UrlActuelle              string
+	NombreResultats          int
 }
 
 type PageDetail struct {
@@ -95,7 +96,8 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 	}
 	listeExercice = rechercheExercice(listeExercice, valeurRecherche)
 	parPage := validerParPage(valeurParPage)
-	nbTotalPages := calculerNombrePages(len(listeExercice), parPage)
+	nombreResultats := len(listeExercice)
+	nbTotalPages := calculerNombrePages(nombreResultats, parPage)
 	numPage := validerPage(valeurPage, nbTotalPages)
 	listeExercice = decouperPage(listeExercice, numPage, parPage)
 	listeFavoris := construireCopieListeFavoris()
@@ -117,6 +119,7 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		NumeroPageSuivante:       numPage + 1,
 		ListeFavoris:             listeFavoris,
 		UrlActuelle:              urlActuelle,
+		NombreResultats:          nombreResultats,
 	}
 	afficherPage(w, "exercices.html", donnees)
 }
