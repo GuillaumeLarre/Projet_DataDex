@@ -17,30 +17,57 @@
                     <button class="bouton-principal" type="submit">Rechercher</button>
                 </div>
                 <div class="ligne-filtre">
-                    <label class="filtre">Catégorie
-                        <select name="categorie">
-                            <option value="">Toutes les catégories</option>
+                    <details class="filtre-menu" name="filtres">
+                        <summary>
+                            <span class="filtre-libelle">Catégorie</span>
+                            <span class="filtre-valeur">{{if eq .ValeurCategorie 0}}Toutes{{else}}{{range .ListeCategorie}}{{if eq .Id $.ValeurCategorie}}{{.Name}}{{end}}{{end}}{{end}}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                        </summary>
+                        <div class="filtre-liste">
+                            <label class="filtre-option">
+                                <input type="radio" name="categorie" value="0" {{if eq $.ValeurCategorie 0}}checked{{end}}>Toutes les catégories
+                            </label>
                             {{range .ListeCategorie}}
-                            <option value="{{.Id}}" {{if eq .Id $.ValeurCategorie}}selected{{end}}>{{.Name}}</option>
+                            <label class="filtre-option">
+                                <input type="radio" name="categorie" value="{{.Id}}" {{if eq .Id $.ValeurCategorie}}checked{{end}}>{{.Name}}
+                            </label>
                             {{end}}
-                        </select>
-                    </label>
-                    <label class="filtre">Muscle
-                        <select name="muscle">
-                            <option value="">Tous les muscles</option>
+                        </div>
+                    </details>
+                    <details class="filtre-menu" name="filtres">
+                        <summary>
+                            <span class="filtre-libelle">Muscle</span>
+                            <span class="filtre-valeur">{{if eq .ValeurMuscle 0}}Tous{{else}}{{range .ListeMuscle}}{{if eq .Id $.ValeurMuscle}}{{.DisplayName}}{{end}}{{end}}{{end}}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                        </summary>
+                        <div class="filtre-liste">
+                            <label class="filtre-option">
+                                <input type="radio" name="muscle" value="0" {{if eq $.ValeurMuscle 0}}checked{{end}}>Tous les muscles
+                            </label>
                             {{range .ListeMuscle}}
-                            <option value="{{.Id}}" {{if eq .Id $.ValeurMuscle}}selected{{end}}>{{.DisplayName}}</option>
+                            <label class="filtre-option">
+                                <input type="radio" name="muscle" value="{{.Id}}" {{if eq .Id $.ValeurMuscle}}checked{{end}}>{{.DisplayName}}
+                            </label>
                             {{end}}
-                        </select>
-                    </label>
-                    <label class="filtre">Matériel
-                        <select name="materiel">
-                            <option value="">Tout le matériel</option>
+                        </div>
+                    </details>
+                    <details class="filtre-menu" name="filtres">
+                        <summary>
+                            <span class="filtre-libelle">Matériel</span>
+                            <span class="filtre-valeur">{{if eq .ValeurMateriel 0}}Tout{{else}}{{range .ListeMateriel}}{{if eq .Id $.ValeurMateriel}}{{.Name}}{{end}}{{end}}{{end}}</span>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                        </summary>
+                        <div class="filtre-liste">
+                            <label class="filtre-option">
+                                <input type="radio" name="materiel" value="0" {{if eq $.ValeurMateriel 0}}checked{{end}}>Tout le matériel
+                            </label>
                             {{range .ListeMateriel}}
-                            <option value="{{.Id}}" {{if eq .Id $.ValeurMateriel}}selected{{end}}>{{.Name}}</option>
+                            <label class="filtre-option">
+                                <input type="radio" name="materiel" value="{{.Id}}" {{if eq .Id $.ValeurMateriel}}checked{{end}}>{{.Name}}
+                            </label>
                             {{end}}
-                        </select>
-                    </label>
+                        </div>
+                    </details>
                     <input type="hidden" name="parPage" value="{{.ValeurParPage}}">
                     <a href="/exercices">Réinitialiser les filtres</a>
                 </div>
