@@ -6,50 +6,76 @@
     </head>
     <body>
         {{template "header" .}}
-        <main>
-            <h1>{{.Exercice.Name}}</h1>
-            <h2>Catégorie : {{.Exercice.Category.Name}}</h2>
-            <h2>Muscles principaux :</h2>
-            <ul>
-                {{range .Exercice.Muscles}}
-                <li>{{.DisplayName}}</li>
-                {{end}}
-            </ul>
-            <h2>Muscles secondaires :</h2>
-            <ul>
-                {{range .Exercice.MusclesSecondary}}
-                <li>{{.DisplayName}}</li>
-                {{else}}
-                <li>Pas de données disponibles</li>
-                {{end}}
-            </ul>
-            <h2>Matériel necessaire :</h2>
-            <ul>
-                {{range .Exercice.Equipments}}
-                <li>{{.Name}}</li>
-                {{else}}
-                <li>Pas de données disponible</li>
-                {{end}}
-            </ul>
-            <h3>Description :</h3>
-            {{range .Exercice.Description}}
-            <p>{{.}}</p>
-            {{else}}
-            <p>Pas de description disponible</p>
-            {{end}}
+        <main class="detail">
+            <a class="retour" href="/exercices">Retour aux exercices</a>
+            <div class="detail-entete">
+                <div class="detail-titre">
+                    <span class="categorie">{{.Exercice.Category.Name}}</span>
+                    <h1>{{.Exercice.Name}}</h1>
+                </div>
                 {{if index .ListeFavoris .Exercice.Id}}
                 <form action="/favoris/{{.Exercice.Id}}/supprimer" method="POST">
                     <input type="hidden" name="retour" value="{{.UrlActuelle}}">
-                    <button type="submit">Retirer des favoris</button>
+                    <button class="bouton-favori favori-actif" type="submit"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path>
+                        </svg>Retirer des favoris</button>
                 </form>
                 {{else}}
                 <form action="/favoris" method="POST">
                     <input type="hidden" name="id" value="{{.Exercice.Id}}">
                     <input type="hidden" name="retour" value="{{.UrlActuelle}}">
-                    <button type="submit">Ajouter aux favoris</button>
+                    <button type="submit" class="bouton-favori"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path>
+                        </svg>Ajouter aux favoris</button>
                 </form>
                 {{end}}
-            <p><a href="/exercices">Retour vers les exercices</a></p>
+            </div>
+            <div class="detail-corps">
+                <section class="detail-description">
+                    <h2>Comment le faire</h2>
+                    {{if .Exercice.Description}}
+                    <ol class="etapes">
+                        {{range .Exercice.Description}}
+                        <li>{{.}}</li>
+                        {{end}}
+                    </ol>
+                    {{else}}
+                    <p>Pas de description disponible</p>
+                    {{end}}
+                </section>
+                <aside class="fiche">
+                    <div class="fiche-bloc">
+                        <h2>Muscles principaux</h2>
+                        <ul class="etiquettes">
+                            {{range .Exercice.Muscles}}
+                            <li>{{.DisplayName}}</li>
+                            {{else}}
+                            <li>Pas de données disponibles</li>
+                            {{end}}
+                        </ul>
+                    </div>
+                    <div class="fiche-bloc">
+                        <h2>Muscles secondaires</h2>
+                        <ul class="etiquettes">
+                            {{range .Exercice.MusclesSecondary}}
+                            <li>{{.DisplayName}}</li>
+                            {{else}}
+                            <li>Pas de données disponibles</li>
+                            {{end}}
+                            </ul>
+                    </div>
+                    <div class="fiche-bloc">
+                        <h2>Matériel</h2>
+                        <ul class="etiquettes">
+                            {{range .Exercice.Equipments}}
+                            <li>{{.Name}}</li>
+                            {{else}}
+                            <li>Pas de données disponibles</li>
+                            {{end}}
+                        </ul>
+                    </div>
+                </aside>
+            </div>
         </main>
         {{template "footer" .}}
     </body>

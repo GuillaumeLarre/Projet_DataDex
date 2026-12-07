@@ -479,3 +479,137 @@ h1 span {
 .xp:last-child {
     border-bottom: 1px solid var(--couleur-bordure);
 }
+
+.detail {
+    gap: 40px;
+    padding-top: 64px;
+}
+
+.retour {
+    font-size: 14px;
+    color: var(--couleur-texte-discret);
+}
+
+.detail-entete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+}
+
+.detail-titre {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.bouton-favori {
+    height: 52px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: transparent;
+    border: 1px solid var(--couleur-bordure-champ);
+    color: var(--couleur-texte-discret);
+    font-family: var(--police-titres);
+    font-weight: 500;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+.bouton-favori.favori-actif {
+    border-color: var(--couleur-accent);
+    color: var(--couleur-accent);
+}
+
+.detail-corps {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 48px;
+    border-top: 2px solid var(--couleur-accent);
+    padding-top: 40px;
+}
+
+.detail-description h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.etapes {
+    list-style: none;
+    padding: 0;
+    counter-reset: etape;
+}
+
+.etapes li {
+    counter-increment: etape;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 20px;
+    padding: 22px 0;
+    border-top: 1px solid var(--couleur-bordure);
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--couleur-texte-principal);
+}
+
+.etapes li::before {
+    content: counter(etape, decimal-leading-zero);
+    font-family: var(--police-titres);
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 1.1;
+    color: var(--couleur-accent);
+}
+
+.etapes li:last-child {
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.fiche {
+    background-color: var(--couleur-fond-carte);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-self: center;
+}
+
+.fiche-bloc {
+    border-top: 1px solid var(--couleur-bordure);
+    padding-top: 24px;
+}
+
+.fiche-bloc:first-child {
+    border-top: none;
+    padding-top: 0;
+}
+
+.fiche h2 {
+    font-family: var(--police-titres);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+    color: var(--couleur-texte-discret);
+}
+
+.etiquettes {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.etiquettes li {
+    border: 1px solid var(--couleur-bordure-champ);
+    padding: 6px 12px;
+    font-size: 15px;
+    color: var(--couleur-texte-principal);
+}
