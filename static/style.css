@@ -558,51 +558,111 @@ h1 span {
 }
 
 .retour-xp {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 64px;
+    align-items: start;
 }
 
 .retour-xp h2 {
     font-size: 44px;
-    margin-bottom: 24px;
+    line-height: 1.1;
 }
 
 .xp {
-    display: grid;
-    grid-template-columns: 72px 1fr;
-    gap: 24px;
-    padding: 32px 0;
+    padding: 0;
     border-top: 1px solid var(--couleur-bordure);
 }
 
-.xp .numero {
-    font-size: 36px;
-}
-
-.xp-contenu {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.xp-contenu h3 {
+.xp h3 {
     font-weight: 500;
-    font-size: 26px;
+    font-size: 22px;
+    transition: color 0.2s;
+    flex-grow: 1;
+    line-height: 1.25;
 }
 
-.xp-contenu p {
-    max-width: 760px;
+.xp-reponse {
+    padding-bottom: 24px;
+}
+
+.xp-reponse p {
+    max-width: 600px;
     font-size: 16px;
     line-height: 1.7;
     color: var(--couleur-texte-secondaire);
 }
 
-.xp:first-of-type {
-    border-top: 2px solid var(--couleur-accent);
+.xp summary {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 24px 0;
+    cursor: pointer;
+    list-style: none;
 }
 
-.xp:last-child {
+.xp summary:hover h3 {
+    color: var(--couleur-accent);
+}
+
+.xp summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    border-top: 2px solid var(--couleur-accent);
+    padding-top: 24px;
+    position: sticky;
+    top: 24px;
+}
+
+.faq-texte {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--couleur-texte-discret);
+}
+
+.faq-compteur {
+    font-family: var(--police-titres);
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--couleur-bordure);
+}
+
+.faq-liste {
     border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.xp[open] h3 {
+    color: var(--couleur-accent);
+}
+
+.faq-icone {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 999px;
+    border: 1px solid var(--couleur-bordure-champ);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--couleur-texte-discret);
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.xp[open] .faq-icone {
+    background-color: var(--couleur-accent);
+    border-color: var(--couleur-accent);
+    color: var(--couleur-fond);
+}
+
+.xp[open] .barre-verticale {
+    display: none;
 }
 
 .detail {
