@@ -13,7 +13,7 @@
                     <label>Rechercher un exercice
                         <input name="q" value="{{.Recherche}}">
                     </label>
-                    <button type="submit">Rechercher</button>
+                    <button class="bouton-principal" type="submit">Rechercher</button>
                 </div>
                 <div class="ligne-filtre">
                     <label class="filtre">Catégorie
@@ -45,7 +45,7 @@
                 </div>
             </form>
             <div class="barre-resultats">
-                <p>{{.NombreResultats}} {{if gt .NombreResultats 1}}exercices trouvés{{else}}exercice trouvé{{end}}</p>
+                <p><span class="resultat-nombre">{{.NombreResultats}}</span> {{if gt .NombreResultats 1}}exercices trouvés{{else}}exercice trouvé{{end}}</p>
                 <div class="exos-pages">
                     <p>Exos par page</p>
                     {{range .ValeursAutoriseesParPage}}
@@ -61,7 +61,7 @@
                         {{if index $.ListeFavoris .Id}}
                     <form action="/favoris/{{.Id}}/supprimer" method="POST">
                         <input type="hidden" name="retour" value="{{$.UrlActuelle}}">
-                        <button type="submit" aria-label="Retirer des favoris"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <button type="submit" aria-label="Retirer des favoris" class="favori-actif"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path>
                         </svg></button>
                     </form>
@@ -85,10 +85,10 @@
                 <li>Aucun exercice ne correspond</li>
                 {{end}}
             </ol>
-            <nav aria-label="Pagination">
-                {{if gt .ValeurNumPage 1}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPagePrecedente}}">Précédente</a>{{end}}
+            <nav aria-label="Pagination" class="pagination">
+                {{if gt .ValeurNumPage 1}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPagePrecedente}}" class="bouton-secondaire">Précédente</a>{{else}}<span class="bouton-desactive">Précédente</span>{{end}}
                 {{if ge .ValeurNbTotalPages 1}}<p>Page {{.ValeurNumPage}} sur {{.ValeurNbTotalPages}}</p>{{end}}
-                {{if lt .ValeurNumPage .ValeurNbTotalPages}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPageSuivante}}">Suivante</a>{{end}}
+                {{if lt .ValeurNumPage .ValeurNbTotalPages}}<a href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}&page={{.NumeroPageSuivante}}" class="bouton-principal">Suivante</a>{{else}}<span class="bouton-desactive">Suivante</span>{{end}}
             </nav>
         </main>
         {{template "footer" .}}
