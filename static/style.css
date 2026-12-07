@@ -431,3 +431,51 @@ h1 span {
     text-transform: uppercase;
     letter-spacing: 0.06em;
 }
+
+.retour-xp {
+    display: flex;
+    flex-direction: column;
+}
+
+.retour-xp h2 {
+    font-size: 44px;
+    margin-bottom: 24px;
+}
+
+.xp {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    gap: 24px;
+    padding: 32px 0;
+    border-top: 1px solid var(--couleur-bordure);
+}
+
+.xp .numero {
+    font-size: 36px;
+}
+
+.xp-contenu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.xp-contenu h3 {
+    font-weight: 500;
+    font-size: 26px;
+}
+
+.xp-contenu p {
+    max-width: 760px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--couleur-texte-secondaire);
+}
+
+.xp:first-of-type {
+    border-top: 2px solid var(--couleur-accent);
+}
+
+.xp:last-child {
+    border-bottom: 1px solid var(--couleur-bordure);
+}
