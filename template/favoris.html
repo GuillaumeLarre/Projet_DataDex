@@ -8,18 +8,33 @@
         {{template "header" .}}
         <main>
             <h1>Liste des exercices favoris</h1>
-            <ol>
+            {{if .ListeExercice}}
+            <ol class="grille-exercices">
                 {{range .ListeExercice}}
-                <li><a href="/exercices/{{.Id}}">{{.Name}}</a>
+                <li class="carte-exercice">
+                    <div class="carte-haut">
+                        <span class="categorie">{{.Category.Name}}</span>
                     <form action="/favoris/{{.Id}}/supprimer" method="POST">
                         <input type="hidden" name="retour" value="/favoris">
-                        <button type="submit">Retirer</button>
+                        <button type="submit" aria-label="Retirer des favoris" class="favori-actif"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path>
+                        </svg></button>
                     </form>
+                    </div>
+                    <a href="/exercices/{{.Id}}">{{.Name}}</a>
+                    <div class="carte-bas">
+                        <span class="muscle">{{range $i, $muscle := .Muscles}}{{if $i}}, {{end}}{{$muscle.DisplayName}}{{end}}</span>
+                        <span class="materiel">{{range $i, $equipement := .Equipments}}{{if $i}}, {{end}}{{$equipement.Name}}{{end}}</span>
+                    </div>
                 </li>
-                {{else}}
-                <li>Aucun favoris dans la liste</li>
                 {{end}}
             </ol>
+            {{else}}
+            <div class="favoris-vide">
+                <p>Aucun favori pour l'instant</p>
+                <a class="bouton-principal" href="/exercices">Voir les exercices</a>
+            </div>
+            {{end}}
         </main>
         {{template "footer" .}}
     </body>

@@ -613,3 +613,15 @@ h1 span {
     font-size: 15px;
     color: var(--couleur-texte-principal);
 }
+
+.favoris-vide {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+.favoris-vide p {
+    font-size: 19px;
+    color: var(--couleur-texte-secondaire);
+}
