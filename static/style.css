@@ -7,6 +7,7 @@
     --couleur-titre: #FFFFFF;
     --couleur-texte-principal: #F2F2F2;
     --couleur-texte-secondaire: #C8C8C8;
+    --couleur-texte-indice: #6E6E6E;
     --couleur-bordure-champ: #3A3A3A;
     --couleur-texte-discret: #B0B0B0;
     --police-texte-courant: 'Inter', -apple-system, sans-serif;
@@ -236,6 +237,7 @@ h1 span {
     gap: 16px;
     border-bottom: 2px solid var(--couleur-accent);
     padding-bottom: 10px;
+    transition: border-color 0.2s, border-bottom-width 0.2s;
 }
 
 .ligne-recherche label {
@@ -259,6 +261,30 @@ h1 span {
     font-weight: 500;
     font-size: 34px;
     color: var(--couleur-titre);
+}
+
+.ligne-recherche input::placeholder {
+    color: var(--couleur-texte-indice);
+}
+
+.ligne-recherche input:focus {
+    outline: 2px solid var(--couleur-accent);
+    outline-offset: 4px;
+}
+
+.ligne-recherche svg {
+    flex-shrink: 0;
+    color: var(--couleur-accent);
+    transition: transform 0.2s;
+}
+
+.ligne-recherche:hover {
+    border-bottom-color: var(--couleur-accent-survol);
+    border-bottom-width: 3px;
+}
+
+.ligne-recherche:hover svg {
+    transform: scale(1.15);
 }
 
 .ligne-filtre {
@@ -367,7 +393,7 @@ h1 span {
 .carte-haut {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: center;
 }
 
 .categorie {
@@ -384,14 +410,18 @@ h1 span {
     align-items: center;
     justify-content: center;
     background-color: transparent;
-    border: 1px solid var(--couleur-bordure-champ);
+    border: none;
     color: var(--couleur-texte-discret);
     cursor: pointer;
 }
 
+.carte-haut button svg {
+    width: 28px;
+    height: 28px;
+}
+
 .carte-haut .favori-actif {
     color: var(--couleur-accent);
-    border-color: var(--couleur-accent);
 }
 
 .carte-exercice > a {
@@ -406,11 +436,22 @@ h1 span {
 
 .carte-bas {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px 16px;
+    flex-direction: column;
+    gap: 8px;
     font-size: 14px;
     color: var(--couleur-texte-secondaire);
     margin-top: auto;
+}
+
+.carte-bas span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.carte-bas svg {
+    color: var(--couleur-accent);
+    flex-shrink: 0;
 }
 
 .pagination {
@@ -530,12 +571,13 @@ h1 span {
 .detail-corps {
     display: grid;
     grid-template-columns: 1fr 360px;
+    align-items: start;
     gap: 48px;
     border-top: 2px solid var(--couleur-accent);
     padding-top: 40px;
 }
 
-.detail-description h2 {
+.detail-corps h2 {
     font-size: 32px;
     margin-bottom: 20px;
 }
@@ -577,7 +619,6 @@ h1 span {
     display: flex;
     flex-direction: column;
     gap: 24px;
-    align-self: center;
 }
 
 .fiche-bloc {
@@ -590,13 +631,21 @@ h1 span {
     padding-top: 0;
 }
 
-.fiche h2 {
+.fiche h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-family: var(--police-titres);
     font-weight: 500;
     font-size: 13px;
     letter-spacing: 0.08em;
     margin-bottom: 12px;
     color: var(--couleur-texte-discret);
+}
+
+.fiche h3 svg {
+    color: var(--couleur-accent);
+    flex-shrink: 0;
 }
 
 .etiquettes {
@@ -608,8 +657,9 @@ h1 span {
 }
 
 .etiquettes li {
-    border: 1px solid var(--couleur-bordure-champ);
-    padding: 6px 12px;
+    background-color: var(--couleur-bordure);
+    border-radius: 999px;
+    padding: 6px 14px;
     font-size: 15px;
     color: var(--couleur-texte-principal);
 }
