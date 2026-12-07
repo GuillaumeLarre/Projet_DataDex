@@ -6,10 +6,11 @@
     </head>
     <body>
         {{template "header" .}}
-        <main>
-           <h1>{{.Code}}</h1>
-           <p>{{.Message}}</p>
-           <p><a href="/">Retour vers l'accueil</a></p>
+        <main class="erreur">
+            <p class="erreur-libelle">Erreur</p>
+            <h1 class="erreur-code">{{.Code}}</h1>
+            <p class="erreur-message">{{.Message}}</p>
+            <a class="bouton-principal" href="/">Retour vers l'accueil</a>
         </main>
         {{template "footer" .}}
     </body>

@@ -625,3 +625,35 @@ h1 span {
     font-size: 19px;
     color: var(--couleur-texte-secondaire);
 }
+
+.erreur {
+    align-items: flex-start;
+    gap: 28px;
+}
+
+.erreur-libelle {
+    font-family: var(--police-titres);
+    font-weight: 500;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    color: var(--couleur-texte-discret);
+    text-transform: uppercase;
+}
+
+.erreur-code {
+    font-size: 200px;
+    line-height: 0.85;
+    color: var(--couleur-accent);
+}
+
+.erreur-message {
+    max-width: 620px;
+    color: var(--couleur-texte-secondaire);
+    font-size: 19px;
+    border-left: 2px solid var(--couleur-accent);
+    padding-left: 20px;
+}
+
+.erreur .bouton-principal {
+    margin-top: 12px;
+}
