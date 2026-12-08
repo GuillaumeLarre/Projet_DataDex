@@ -68,9 +68,38 @@
                             {{end}}
                         </div>
                     </details>
+                    <button type="submit" class="bouton-filtre">Appliquer</button>
                     <input type="hidden" name="parPage" value="{{.ValeurParPage}}">
                     <a href="/exercices">Réinitialiser les filtres</a>
                 </div>
+                {{if or .Recherche (ne .ValeurCategorie 0) (ne .ValeurMuscle 0) (ne .ValeurMateriel 0)}}
+                <div class="filtres-actifs">
+                    {{if .Recherche}}
+                    <a class="filtre-actif" href="/exercices?q=&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}" aria-label="Retirer la recherche">
+                        Recherche : « {{.Recherche}} »
+                        <span aria-hidden="true">×</span>
+                    </a>
+                    {{end}}
+                    {{if ne .ValeurCategorie 0}}
+                    <a class="filtre-actif" href="/exercices?q={{.Recherche}}&categorie=0&muscle={{.ValeurMuscle}}&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}" aria-label="Retirer le filtre catégorie">
+                        Catégorie : {{range .ListeCategorie}}{{if eq .Id $.ValeurCategorie}}{{.Name}}{{end}}{{end}}
+                        <span aria-hidden="true">×</span>
+                    </a>
+                    {{end}}
+                    {{if ne .ValeurMuscle 0}}
+                    <a class="filtre-actif" href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle=0&materiel={{.ValeurMateriel}}&parPage={{.ValeurParPage}}" aria-label="Retirer le filtre muscle">
+                        Muscle : {{range .ListeMuscle}}{{if eq .Id $.ValeurMuscle}}{{.DisplayName}}{{end}}{{end}}
+                        <span aria-hidden="true">×</span>
+                    </a>
+                    {{end}}
+                    {{if ne .ValeurMateriel 0}}
+                    <a class="filtre-actif" href="/exercices?q={{.Recherche}}&categorie={{.ValeurCategorie}}&muscle={{.ValeurMuscle}}&materiel=0&parPage={{.ValeurParPage}}" aria-label="Retirer le filtre matériel">
+                        Matériel : {{range .ListeMateriel}}{{if eq .Id $.ValeurMateriel}}{{.Name}}{{end}}{{end}}
+                        <span aria-hidden="true">×</span>
+                    </a>
+                    {{end}}
+                </div>
+                {{end}}
             </form>
             <div class="barre-resultats">
                 <p><span class="resultat-nombre">{{.NombreResultats}}</span> {{if gt .NombreResultats 1}}exercices trouvés{{else}}exercice trouvé{{end}}</p>

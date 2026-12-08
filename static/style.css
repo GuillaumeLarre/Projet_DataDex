@@ -859,6 +859,55 @@ h1 span {
     margin-top: 12px;
 }
 
+.bouton-filtre {
+    height: 44px;
+    padding: 0 20px;
+    background-color: transparent;
+    color: var(--couleur-accent);
+    border: 1px solid var(--couleur-accent);
+    font-family: var(--police-titres);
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+}
+
+.bouton-filtre:hover {
+    background-color: var(--couleur-accent);
+    color: var(--couleur-fond);
+}
+
+.filtres-actifs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.filtre-actif {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--couleur-bordure);
+    border-radius: 999px;
+    padding: 6px 12px 6px 14px;
+    font-size: 14px;
+    color: var(--couleur-texte-principal);
+    text-decoration: none;
+}
+
+.filtre-actif span {
+    color: var(--couleur-accent);
+    font-size: 18px;
+    line-height: 1;
+}
+
+.filtre-actif:hover {
+    background-color: var(--couleur-bordure-champ);
+    color: var(--couleur-texte-principal);
+}
+
 @media (max-width: 900px) {
     main {
         padding: 56px 24px 64px 24px;
@@ -988,5 +1037,8 @@ h1 span {
     }
     .boutons a {
         text-align: center;
+    }
+    .bouton-filtre {
+        width: 100%;
     }
 }
