@@ -140,3 +140,72 @@ Le fichier `favoris.json` est créé automatiquement au premier ajout. Il est ex
  
 ---
  
+ ## Tests effectués
+ 
+Tests manuels des cas limites, réalisés avec le serveur lancé en local (`go run .`). Les adresses sont à ajouter après `http://localhost:8080`.
+ 
+**Bilan : 35 tests sur 35 conformes.**
+ 
+### Routes et pages d'erreur
+ 
+| N° | Test | Procédure | Résultat attendu | Résultat |
+|---|---|---|---|---|
+| T01 | Route inexistante | Ouvrir `/nimportequoi` | Page d'erreur **404** | ✅ |
+| T02 | Identifiant non numérique | Ouvrir `/exercices/abc` | Page d'erreur **400** | ✅ |
+| T03 | Identifiant inexistant | Ouvrir `/exercices/999999` | Page d'erreur **404** | ✅ |
+| T04 | Identifiant négatif | Ouvrir `/exercices/-1` | Page d'erreur **404** | ✅ |
+ 
+### Recherche et filtres
+ 
+| N° | Test | Procédure | Résultat attendu | Résultat |
+|---|---|---|---|---|
+| T05 | Filtre non numérique | Ouvrir `/exercices?categorie=abc` | Page d'erreur **400** | ✅ |
+| T06 | Filtre décimal | Ouvrir `/exercices?muscle=1.5` | Page d'erreur **400** | ✅ Message d'erreur à rendre plus explicite |
+| T07 | Filtre inexistant | Ouvrir `/exercices?categorie=999` | « Aucun exercice ne correspond » | ✅ |
+| T08 | Recherche sans résultat | Ouvrir `/exercices?q=zzzzz` | « 0 exercice trouvé » et « Aucun exercice ne correspond » | ✅ |
+| T09 | Insensibilité à la casse | Comparer `/exercices?q=SQUAT` et `/exercices?q=squat` | Mêmes résultats | ✅ |
+| T10 | Plusieurs mots | Ouvrir `/exercices?q=squat barbell` | Seuls les exercices contenant les deux mots | ✅ |
+| T11 | Recherche vide | Ouvrir `/exercices?q=%20%20` | Tous les exercices | ✅ |
+| T12 | Filtres cumulés | Choisir une catégorie, un muscle et un matériel, plus une recherche | Seuls les exercices qui respectent tous les critères | ✅ |
+| T13 | Injection HTML | Ouvrir `/exercices?q=<script>alert(1)</script>` | Le texte s'affiche tel quel, aucun script ne s'exécute | ✅ |
+ 
+### Pagination
+ 
+| N° | Test | Procédure | Résultat attendu | Résultat |
+|---|---|---|---|---|
+| T14 | Nombre par page non autorisé | Ouvrir `/exercices?parPage=7` | 20 exercices par page | ✅ |
+| T15 | Nombre par page non numérique | Ouvrir `/exercices?parPage=abc` | 20 exercices par page | ✅ |
+| T16 | Page 0 | Ouvrir `/exercices?page=0` | Page 1 | ✅ |
+| T17 | Page négative | Ouvrir `/exercices?page=-3` | Page 1 | ✅ |
+| T18 | Page trop grande | Ouvrir `/exercices?page=9999` | Page 1 | ✅ |
+| T19 | Première et dernière page | Aller sur la page 1, puis sur la dernière | « Précédente » désactivé en page 1, « Suivante » désactivé en dernière page | ✅ |
+| T20 | Conservation des critères | Filtrer, rechercher, aller en page 2, puis choisir 50 par page | Filtres et recherche conservés, retour à la page 1 | ✅ |
+| T21 | Pagination sans résultat | Ouvrir `/exercices?q=zzzzz` | Aucun lien de page actif | ✅ |
+ 
+### Favoris
+ 
+| N° | Test | Procédure | Résultat attendu | Résultat |
+|---|---|---|---|---|
+| T22 | Retour à la page d'origine | Filtrer, aller en page 2, ajouter un favori | Retour sur la même page, avec les mêmes filtres | ✅ |
+| T23 | Pas de doublon | Ajouter un favori, recharger la page et confirmer le renvoi du formulaire | L'exercice n'apparaît qu'une fois dans `/favoris` | ✅ |
+| T24 | Retrait | Retirer un favori depuis `/favoris` | Retour sur `/favoris`, l'exercice a disparu | ✅ |
+| T25 | Liste vide | Retirer tous les favoris | Message « Aucun favori pour l'instant » | ✅ |
+| T26 | Persistance | Ajouter un favori, arrêter puis relancer le serveur | Le favori est toujours présent | ✅ |
+| T27 | Fichier absent | Supprimer `favoris.json`, relancer le serveur | Démarrage normal, aucun favori | ✅ |
+| T28 | Fichier vide | Vider `favoris.json`, relancer le serveur | Le serveur démarre et le site fonctionne | ✅ Message `EOF` dans les logs |
+ 
+### Requêtes forgées
+ 
+| N° | Test | Commande | Résultat attendu | Résultat |
+|---|---|---|---|---|
+| T29 | Ajout avec un id non numérique | `curl.exe -i -X POST -d "id=abc" http://localhost:8080/favoris` | Code **400** | ✅ |
+| T30 | Ajout avec un id inexistant | `curl.exe -i -X POST -d "id=999999" http://localhost:8080/favoris` | Code **404** | ✅ |
+| T31 | Redirection vers un site externe | `curl.exe -i -X POST -d "id=<id valide>&retour=//google.com" http://localhost:8080/favoris` | Code **303** avec `Location: /favoris` | ✅ |
+| T32 | Mauvaise méthode | `curl.exe -i http://localhost:8080/favoris/1/supprimer` | Code **404** : aucune route `GET` ne correspond, la route par défaut répond | ✅ |
+ 
+### API hors ligne et données incomplètes
+ 
+| N° | Test | Procédure | Résultat attendu | Résultat |
+|---|---|---|---|---|
+| T33 | API inaccessible | Couper la connexion internet, lancer le serveur, ouvrir `/` | Le serveur ne plante pas, page d'erreur **502** ou **504** | ✅ |
+| T34 | Données manquantes | Ouvrir la page Détail d'exercices sans description ou sans muscles secondaires | Messages « Pas de … disponible », la page s'affiche correctement | ✅ |
