@@ -13,7 +13,7 @@ var client = &http.Client{
 	Timeout: 3 * time.Second,
 }
 
-const UrlExercices = "https://wger.de/api/v2/exerciseinfo/"
+const UrlExercices = "https://wger.de/api/v2/exerciseinfo/?limit=100"
 const UrlMuscle = "https://wger.de/api/v2/muscle/"
 const UrlEquipment = "https://wger.de/api/v2/equipment/"
 const UrlExerciseCategory = "https://wger.de/api/v2/exercisecategory/"
