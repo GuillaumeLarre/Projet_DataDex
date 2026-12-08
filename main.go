@@ -25,6 +25,7 @@ func main() {
 	}
 	web.EnsembleMuscles = muscles
 	api.DefinirNomsAffichageMuscle(web.EnsembleMuscles)
+	api.TrierFiltreMuscles(web.EnsembleMuscles)
 	log.Println("Nombre de muscles chargés :", len(web.EnsembleMuscles))
 	equipements, err := api.ChargerToutesLesDonnees[api.Equipment](api.UrlEquipment)
 	if err != nil {
@@ -32,6 +33,7 @@ func main() {
 	}
 	web.EnsembleEquipements = equipements
 	api.DefinirNomAffichageListeMateriel(web.EnsembleEquipements)
+	api.TrierFiltreMateriel(web.EnsembleEquipements)
 	log.Println("Nombre d'équipements chargés :", len(web.EnsembleEquipements))
 	if len(exercices) != 0 {
 		web.EnsembleExercices = api.GarderExercicesAvecNomEnAnglais(exercices)
