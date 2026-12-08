@@ -4,6 +4,10 @@ var correspondanceIdMuscleEtNom = map[int]string{
 	14: "External abdominal oblique",
 }
 
+var correspondanceIdMaterielEtNom = map[int]string{
+	7: "Bodyweight",
+}
+
 const langueAnglaise = 2
 
 func GarderExercicesAvecNomEnAnglais(listeExercices []Exercise) []Exercise {
@@ -19,6 +23,19 @@ func GarderExercicesAvecNomEnAnglais(listeExercices []Exercise) []Exercise {
 		}
 	}
 	return nouvelleListe
+}
+
+func definirNomAffichageMateriel(equipement *Equipment) {
+	nom, ok := correspondanceIdMaterielEtNom[equipement.Id]
+	if ok {
+		equipement.Name = nom
+	}
+}
+
+func DefinirNomAffichageListeMateriel(listeEquipement []Equipment) {
+	for i := 0; i < len(listeEquipement); i++ {
+		definirNomAffichageMateriel(&listeEquipement[i])
+	}
 }
 
 func definirNomAffichageMuscle(muscle *Muscle) {

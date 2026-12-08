@@ -31,6 +31,7 @@ func main() {
 		log.Println("Problème de chargement des équipements :", err)
 	}
 	web.EnsembleEquipements = equipements
+	api.DefinirNomAffichageListeMateriel(web.EnsembleEquipements)
 	log.Println("Nombre d'équipements chargés :", len(web.EnsembleEquipements))
 	if len(exercices) != 0 {
 		web.EnsembleExercices = api.GarderExercicesAvecNomEnAnglais(exercices)
@@ -38,6 +39,7 @@ func main() {
 		for i := 0; i < len(web.EnsembleExercices); i++ {
 			api.DefinirNomsAffichageMuscle(web.EnsembleExercices[i].Muscles)
 			api.DefinirNomsAffichageMuscle(web.EnsembleExercices[i].MusclesSecondary)
+			api.DefinirNomAffichageListeMateriel(web.EnsembleExercices[i].Equipments)
 		}
 	}
 	web.EnsembleIdExercice = api.ConstruireMapIdEtExerciceComplet(web.EnsembleExercices)
