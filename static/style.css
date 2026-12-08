@@ -858,3 +858,135 @@ h1 span {
 .erreur .bouton-principal {
     margin-top: 12px;
 }
+
+@media (max-width: 900px) {
+    main {
+        padding: 56px 24px 64px 24px;
+    }
+    h1 {
+        font-size: 56px;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    .grille-exercices {
+        grid-template-columns: 1fr 1fr;
+    }
+    .detail-corps {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .retour-xp {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+    .faq-intro {
+        position: static;
+    }
+    .erreur-code {
+        font-size: 160px;
+    }
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 40px 16px 48px 16px;
+        gap: 48px;
+    }
+    h1 {
+        font-size: 40px;
+    }
+    header nav {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+    }
+    header nav a {
+        padding: 10px 0;
+    }
+    .liens {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+    .bas-de-page {
+        flex-direction: column;
+        padding: 20px 16px;
+    }
+    .grille-exercices {
+        grid-template-columns: 1fr;
+    }
+    .carte-exercice > a {
+        font-size: 24px;
+    }
+    .accroche {
+        font-size: 17px;
+    }
+    .statistiques {
+        gap: 24px 32px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+    .ligne-recherche input {
+        font-size: 22px;
+    }
+    .ligne-recherche .bouton-principal {
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+    .ligne-recherche label {
+        min-width: 0;
+    }
+    .filtre-menu {
+        width: 100%;
+    }
+    .pagination a,
+    .pagination span {
+        padding: 10px 14px;
+        font-size: 15px;
+    }
+    .pagination {
+        flex-wrap: wrap;
+    }
+    .pagination p {
+        order: -1;
+        width: 100%;
+        text-align: center;
+        font-size: 14px;
+    }
+    .detail {
+        padding-top: 40px;
+    }
+    .etapes li {
+        grid-template-columns: 40px 1fr;
+        gap: 12px;
+        font-size: 16px;
+    }
+    .etapes li::before {
+        font-size: 22px;
+    }
+    .retour-xp h2 {
+        font-size: 32px;
+    }
+    .xp h3 {
+        font-size: 18px;
+    }
+    .faq-compteur {
+        display: none;
+    }
+    .erreur-code {
+        font-size: 120px;
+    }
+    .exos-pages {
+        flex-wrap: wrap;
+    }
+    .exos-pages p {
+        width: 100%;
+    }
+    .boutons {
+        flex-direction: column;
+    }
+    .boutons a {
+        text-align: center;
+    }
+}
