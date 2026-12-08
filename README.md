@@ -23,7 +23,7 @@ Toute la recherche, le filtrage et la pagination sont faits **côté serveur, en
  
 ## Lancer le projet
  
-**Prérequis :** Go 1.27 ou plus récent, et une connexion internet (les données sont chargées depuis l'API wger au démarrage).
+**Prérequis :** Go 1.22 ou plus récent, et une connexion internet (les données sont chargées depuis l'API wger au démarrage).
  
 ```bash
 git clone https://github.com/GuillaumeLarre/Projet_DataDex.git
@@ -144,7 +144,7 @@ Le fichier `favoris.json` est créé automatiquement au premier ajout. Il est ex
  
 Tests manuels des cas limites, réalisés avec le serveur lancé en local (`go run .`). Les adresses sont à ajouter après `http://localhost:8080`.
  
-**Bilan : 35 tests sur 35 conformes.**
+**Bilan : 34 tests sur 34 conformes.**
  
 ### Routes et pages d'erreur
  
