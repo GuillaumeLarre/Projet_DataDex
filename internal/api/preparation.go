@@ -1,5 +1,10 @@
 package api
 
+import (
+	"slices"
+	"strings"
+)
+
 var correspondanceIdMuscleEtNom = map[int]string{
 	14: "External abdominal oblique",
 }
@@ -63,4 +68,16 @@ func ConstruireMapIdEtExerciceComplet(listeExercice []Exercise) map[int]Exercise
 		reference[listeExercice[i].Id] = listeExercice[i]
 	}
 	return reference
+}
+
+func TrierFiltreMuscles(listeMuscle []Muscle) {
+	slices.SortFunc(listeMuscle, func(a, b Muscle) int {
+		return strings.Compare(a.DisplayName, b.DisplayName)
+	})
+}
+
+func TrierFiltreMateriel(listeEquipement []Equipment) {
+	slices.SortFunc(listeEquipement, func(a, b Equipment) int {
+		return strings.Compare(a.Name, b.Name)
+	})
 }
