@@ -25,13 +25,13 @@ func renderAPIError(w http.ResponseWriter, err error) {
 	log.Println("erreur API :", err)
 	switch {
 	case errors.Is(err, api.ErrNotFound):
-		afficherErreur(w, "Cette ressource n'existe pas.", 404)
+		afficherErreur(w, "Cette ressource n'existe pas.", http.StatusNotFound)
 	case errors.Is(err, api.ErrUnauthorized):
-		afficherErreur(w, "L'API refuse notre accès.", 502)
+		afficherErreur(w, "L'API refuse notre accès.", http.StatusBadGateway)
 	case api.IsTimeout(err):
-		afficherErreur(w, "L'API met trop de temps.", 504)
+		afficherErreur(w, "L'API met trop de temps.", http.StatusGatewayTimeout)
 	default:
-		afficherErreur(w, "L'API est indisponible.", 502)
+		afficherErreur(w, "L'API est indisponible.", http.StatusBadGateway)
 	}
 }
 
