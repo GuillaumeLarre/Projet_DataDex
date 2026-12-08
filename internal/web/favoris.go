@@ -4,10 +4,13 @@ import (
 	"Projet_DataDex/internal/api"
 	"encoding/json"
 	"errors"
+	"io"
 	"os"
 	"slices"
 	"sync"
 )
+
+var errFavoriInexistant = errors.New("Favori inexistant")
 
 type Favoris struct {
 	Id     map[int]bool
@@ -59,6 +62,10 @@ func ajoutEtEnregistrementFavoris(id int) error {
 func supprimerEnregistrementFavoris(id int) error {
 	ensembleFavoris.Verrou.Lock()
 	defer ensembleFavoris.Verrou.Unlock()
+	_, existe := ensembleFavoris.Id[id]
+	if !existe {
+		return errFavoriInexistant
+	}
 	supprimerFavorisStructure(id)
 	listeId := transformerMapEnSlice()
 	return enregistrementFavoris(listeId)
@@ -76,6 +83,9 @@ func ChargerFavoris() error {
 	var listeId []int
 	err = json.NewDecoder(fichier).Decode(&listeId)
 	if err != nil {
+		if errors.Is(err, io.EOF) {
+			return nil
+		}
 		return err
 	}
 	for i := 0; i < len(listeId); i++ {
