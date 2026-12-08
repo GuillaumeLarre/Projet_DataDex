@@ -107,6 +107,11 @@ footer a {
     color: var(--couleur-texte-discret);
 }
 
+footer a:hover {
+    text-decoration: underline;
+    color: var(--couleur-texte-principal);
+}
+
 main {
     max-width: 1160px;
     margin: 0 auto;
