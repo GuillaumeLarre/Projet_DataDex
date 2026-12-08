@@ -13,7 +13,7 @@ Projet de groupe réalisé en Go, HTML et CSS, avec la bibliothèque standard de
 | Code | Fonctionnalité | Description |
 |---|---|---|
 | FT1 | Recherche | Recherche textuelle sur le nom de l'exercice, ses muscles principaux et secondaires, et son matériel. Plusieurs mots peuvent être saisis : chaque mot doit être trouvé. |
-| FT2 | Filtres | Trois filtres cumulables : catégorie, muscle principal et matériel. Ils se combinent avec la recherche. |
+| FT2 | Filtres | Trois filtres cumulables : catégorie, muscle principal et matériel. Ils se combinent avec la recherche. Les critères actifs s'affichent sous forme d'étiquettes, chacune retirable d'un clic, sans effacer les autres. |
 | FT3 | Pagination | 10, 20, 30 ou 50 exercices par page, au choix de l'utilisateur (20 par défaut). |
 | FT4 | Favoris | Ajout et retrait d'exercices en favoris. La liste est enregistrée dans un fichier `favoris.json`, commun à tous les visiteurs, et conservée au redémarrage du serveur. |
  
