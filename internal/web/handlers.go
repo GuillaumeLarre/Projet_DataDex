@@ -2,11 +2,16 @@ package web
 
 import (
 	"Projet_DataDex/internal/api"
+	"errors"
 	"log"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 )
+
+const erreurIdentifiant = "L'identifiant de l'exercice doit être un nombre entier"
+const erreurExercice = "Cet exercice n'existe pas"
 
 type PageExercices struct {
 	ListeExercice            []api.Exercise
@@ -46,6 +51,10 @@ type PageAccueil struct {
 }
 
 func verifierRedirectionValable(chemin string) bool {
+	_, err := url.Parse(chemin)
+	if err != nil {
+		return false
+	}
 	if !strings.HasPrefix(chemin, "/") || strings.HasPrefix(chemin, "//") || strings.HasPrefix(chemin, `/\`) {
 		return false
 	}
@@ -69,7 +78,7 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		var err error
 		idCategorie, err = strconv.Atoi(valeurCategorie)
 		if err != nil {
-			afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+			afficherErreur(w, "Le filtre catégorie doit être un identifiant numérique", http.StatusBadRequest)
 			return
 		}
 		listeExercice = filtrerCategorieExercices(listeExercice, idCategorie)
@@ -79,7 +88,7 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		var err error
 		idMateriel, err = strconv.Atoi(valeurMateriel)
 		if err != nil {
-			afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+			afficherErreur(w, "Le filtre matériel doit être un identifiant numérique", http.StatusBadRequest)
 			return
 		}
 		listeExercice = filtrerMaterielExercices(listeExercice, idMateriel)
@@ -89,7 +98,7 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 		var err error
 		idMuscle, err = strconv.Atoi(valeurMuscle)
 		if err != nil {
-			afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+			afficherErreur(w, "Le filtre muscle doit être un identifiant numérique", http.StatusBadRequest)
 			return
 		}
 		listeExercice = filtrerMuscleExercices(listeExercice, idMuscle)
@@ -129,12 +138,12 @@ func AjouterFavoris(w http.ResponseWriter, r *http.Request) {
 	redirection := r.FormValue("retour")
 	id, err := strconv.Atoi(idTexte)
 	if err != nil {
-		afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+		afficherErreur(w, erreurIdentifiant, http.StatusBadRequest)
 		return
 	}
 	_, existe := EnsembleIdExercice[id]
 	if !existe {
-		afficherErreur(w, "Veuillez entrer un id d'exercice existant", http.StatusNotFound)
+		afficherErreur(w, erreurExercice, http.StatusNotFound)
 		return
 	}
 	err = ajoutEtEnregistrementFavoris(id)
@@ -154,12 +163,16 @@ func SupprimerFavoris(w http.ResponseWriter, r *http.Request) {
 	idTexte := r.PathValue("id")
 	id, err := strconv.Atoi(idTexte)
 	if err != nil {
-		afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+		afficherErreur(w, erreurIdentifiant, http.StatusBadRequest)
 		return
 	}
 	redirection := r.FormValue("retour")
 	err = supprimerEnregistrementFavoris(id)
 	if err != nil {
+		if errors.Is(err, errFavoriInexistant) {
+			afficherErreur(w, "Cet exercice n'est pas dans les favoris", http.StatusNotFound)
+			return
+		}
 		log.Println("Problème de suppression du favoris :", err)
 		afficherErreur(w, "Un problème avec notre serveur est survenu", http.StatusInternalServerError)
 		return
@@ -192,12 +205,12 @@ func AfficherPageDetail(w http.ResponseWriter, r *http.Request) {
 	url := r.URL.RequestURI()
 	id, err := strconv.Atoi(idTexte)
 	if err != nil {
-		afficherErreur(w, "Veuillez entrer un nombre", http.StatusBadRequest)
+		afficherErreur(w, erreurIdentifiant, http.StatusBadRequest)
 		return
 	}
 	exercice, existe := EnsembleIdExercice[id]
 	if !existe {
-		afficherErreur(w, "Veuillez entrer un id d'exercice existant", http.StatusNotFound)
+		afficherErreur(w, erreurExercice, http.StatusNotFound)
 		return
 	}
 	listeFavoris := construireCopieListeFavoris()
