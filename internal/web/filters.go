@@ -96,3 +96,20 @@ func rechercheExercice(listeExercice []api.Exercise, texte string) []api.Exercis
 	}
 	return nouvelleListe
 }
+
+func trouverExercicesSimilaires(exercice api.Exercise, liste []api.Exercise, maximum int) []api.Exercise {
+	var nouvelleListe []api.Exercise
+	if len(exercice.Muscles) == 0 {
+		return nouvelleListe
+	}
+	listeComplete := filtrerMuscleExercices(liste, exercice.Muscles[0].Id)
+	for i := 0; i < len(listeComplete); i++ {
+		if exercice.Id != listeComplete[i].Id {
+			nouvelleListe = append(nouvelleListe, listeComplete[i])
+		}
+		if len(nouvelleListe) == maximum {
+			break
+		}
+	}
+	return nouvelleListe
+}
