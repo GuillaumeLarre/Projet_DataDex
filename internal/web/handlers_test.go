@@ -4,6 +4,7 @@ import (
 	"testing"
 )
 
+// TestVerifierRedirectionValable vérifie verifierRedirectionValable //
 func TestVerifierRedirectionValable(t *testing.T) {
 	cas := []struct {
 		nomCas  string
@@ -15,7 +16,7 @@ func TestVerifierRedirectionValable(t *testing.T) {
 		{"adresse vide", "", false},
 		{"sans barre au début", "favoris", false},
 		{"autre site, double barre", "//google.com", false},
-		{"autre site barre inversée", `/\google.com`, false},
+		{"autre site, barre inversée", `/\google.com`, false},
 		{"autre site, adresse complète", "https://google.com", false},
 		{"tabulation cachée", "/\t/google.com", false},
 	}

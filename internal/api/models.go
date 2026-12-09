@@ -4,7 +4,7 @@ package api
 //////////////// LES STRUCTURES ////////////////
 ////////////////////////////////////////////////
 
-// Structure des données brutes reçues de l'API //
+// ApiData représente une page de réponse de l'API //
 type ApiData[T any] struct {
 	Count    int    `json:"count"`
 	Next     string `json:"next"`
@@ -12,6 +12,8 @@ type ApiData[T any] struct {
 	Results  []T    `json:"results"`
 }
 
+// Exercise représente un exercice //
+// Les champs marqués json:"-" ne viennent pas de l'API //
 type Exercise struct {
 	Id               int           `json:"id"`
 	Name             string        `json:"-"`
@@ -23,11 +25,13 @@ type Exercise struct {
 	Description      []string      `json:"-"`
 }
 
+// Category représente une catégorie //
 type Category struct {
 	Id   int    `json:"id"`
 	Name string `json:"name"`
 }
 
+// Muscle représente un muscle //
 type Muscle struct {
 	Id          int    `json:"id"`
 	DisplayName string `json:"-"`
@@ -35,11 +39,13 @@ type Muscle struct {
 	NameEn      string `json:"name_en"`
 }
 
+// Equipment représente un équipement //
 type Equipment struct {
 	Id   int    `json:"id"`
 	Name string `json:"name"`
 }
 
+// Translation contient le nom et la description d'un exercice dans une langue //
 type Translation struct {
 	Name        string `json:"name"`
 	Description string `json:"description"`

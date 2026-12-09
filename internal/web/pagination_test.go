@@ -5,6 +5,7 @@ import (
 	"testing"
 )
 
+// creerExercices permet de fournir les données pour TestDecouperPage //
 func creerExercices(nombre int) []api.Exercise {
 	var liste []api.Exercise
 	for i := 1; i <= nombre; i++ {
@@ -13,6 +14,7 @@ func creerExercices(nombre int) []api.Exercise {
 	return liste
 }
 
+// TestCalculerNombrePages vérifie calculerNombrePages //
 func TestCalculerNombrePages(t *testing.T) {
 	cas := []struct {
 		nomCas      string
@@ -34,6 +36,7 @@ func TestCalculerNombrePages(t *testing.T) {
 	}
 }
 
+// TestDecouperPage vérifie decouperPage //
 func TestDecouperPage(t *testing.T) {
 	cas := []struct {
 		nomCas           string
@@ -46,6 +49,7 @@ func TestDecouperPage(t *testing.T) {
 		{"première page", 45, 1, 20, 20, 1},
 		{"dernière page incomplète", 45, 3, 20, 5, 41},
 		{"liste vide", 0, 1, 20, 0, 0},
+		{"page pleine au milieu", 45, 2, 20, 20, 21},
 	}
 	for _, c := range cas {
 		liste := creerExercices(c.nombreExercices)
@@ -59,6 +63,7 @@ func TestDecouperPage(t *testing.T) {
 	}
 }
 
+// TestValiderParPage vérifie validerParPage //
 func TestValiderParPage(t *testing.T) {
 	cas := []struct {
 		nomCas  string
@@ -80,6 +85,7 @@ func TestValiderParPage(t *testing.T) {
 	}
 }
 
+// TestValiderPage vérifie validerPage //
 func TestValiderPage(t *testing.T) {
 	cas := []struct {
 		nomCas       string
@@ -97,7 +103,7 @@ func TestValiderPage(t *testing.T) {
 	for _, c := range cas {
 		resultat := validerPage(c.entree, c.pagesTotales)
 		if resultat != c.attendu {
-			t.Errorf("%s Entrée : %q, Résultat : %d, Attendu : %d", c.entree, c.nomCas, resultat, c.attendu)
+			t.Errorf("%s Entrée : %q, Résultat : %d, Attendu : %d", c.nomCas, c.entree, resultat, c.attendu)
 		}
 	}
 }

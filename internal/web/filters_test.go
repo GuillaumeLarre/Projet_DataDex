@@ -5,6 +5,7 @@ import (
 	"testing"
 )
 
+// creerListeSimilaire permet de fournir les données pour TestTrouverExercicesSimilaires //
 func creerListeSimilaire() []api.Exercise {
 	var liste []api.Exercise
 	for i := 1; i <= 5; i++ {
@@ -15,6 +16,7 @@ func creerListeSimilaire() []api.Exercise {
 	return liste
 }
 
+// creerListeRecherche permet de fournir les données pour TestRechercheExercice //
 func creerListeRecherche() []api.Exercise {
 	e1 := api.Exercise{
 		Id:         1,
@@ -39,6 +41,7 @@ func creerListeRecherche() []api.Exercise {
 	return liste
 }
 
+// TestRechercheExercice vérifie rechercheExercice //
 func TestRechercheExercice(t *testing.T) {
 	cas := []struct {
 		nomCas    string
@@ -64,6 +67,7 @@ func TestRechercheExercice(t *testing.T) {
 	}
 }
 
+// TestTrouverExercicesSimilaires vérifie trouverExercicesSimilaires //
 func TestTrouverExercicesSimilaires(t *testing.T) {
 	cas := []struct {
 		nomCas           string

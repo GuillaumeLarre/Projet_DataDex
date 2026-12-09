@@ -1,3 +1,7 @@
+/*/////////////////////////////////////*/
+/*///////// VARIABLES CSS /////////////*/
+/*/////////////////////////////////////*/
+
 :root {
 	--couleur-fond: #111111;
     --couleur-fond-carte: #1C1C1C;
@@ -13,6 +17,10 @@
     --police-texte-courant: 'Inter', -apple-system, sans-serif;
     --police-titres: 'Oswald', sans-serif;
 }
+
+/*/////////////////////////////////////*/
+/*//////////////// CSS ////////////////*/
+/*/////////////////////////////////////*/
 
 * {
 	margin: 0;
@@ -602,6 +610,9 @@ h1 span {
 
 .xp-reponse {
     padding-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
 .xp-reponse p {
@@ -609,6 +620,11 @@ h1 span {
     font-size: 16px;
     line-height: 1.7;
     color: var(--couleur-texte-secondaire);
+}
+
+.xp-reponse strong {
+    color: var(--couleur-titre);
+    font-weight: 500;
 }
 
 .xp summary {
@@ -923,6 +939,10 @@ h1 span {
     font-size: 32px;
     margin-bottom: 20px;
 }
+
+/*//////////////////////////////////////*/
+/*///////// RESPONSIVE CSS /////////////*/
+/*//////////////////////////////////////*/
 
 @media (max-width: 900px) {
     main {
