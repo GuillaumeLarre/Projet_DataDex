@@ -12,6 +12,7 @@ import (
 
 const erreurIdentifiant = "L'identifiant de l'exercice doit être un nombre entier"
 const erreurExercice = "Cet exercice n'existe pas"
+const nombreExercicesSimilaires = 3
 
 type PageExercices struct {
 	ListeExercice            []api.Exercise
@@ -34,9 +35,10 @@ type PageExercices struct {
 }
 
 type PageDetail struct {
-	Exercice     api.Exercise
-	UrlActuelle  string
-	ListeFavoris map[int]bool
+	Exercice            api.Exercise
+	UrlActuelle         string
+	ListeFavoris        map[int]bool
+	ExercicesSimilaires []api.Exercise
 }
 
 type PageFavoris struct {
@@ -213,11 +215,13 @@ func AfficherPageDetail(w http.ResponseWriter, r *http.Request) {
 		afficherErreur(w, erreurExercice, http.StatusNotFound)
 		return
 	}
+	listeExercicesSimilaires := trouverExercicesSimilaires(exercice, EnsembleExercices, nombreExercicesSimilaires)
 	listeFavoris := construireCopieListeFavoris()
 	donnees := PageDetail{
-		Exercice:     exercice,
-		UrlActuelle:  url,
-		ListeFavoris: listeFavoris,
+		Exercice:            exercice,
+		UrlActuelle:         url,
+		ListeFavoris:        listeFavoris,
+		ExercicesSimilaires: listeExercicesSimilaires,
 	}
 	afficherPage(w, "detail.html", donnees)
 }

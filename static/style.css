@@ -919,6 +919,11 @@ h1 span {
     color: var(--couleur-texte-principal);
 }
 
+.similaires h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
 @media (max-width: 900px) {
     main {
         padding: 56px 24px 64px 24px;

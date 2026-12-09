@@ -79,6 +79,41 @@
                     </aside>
                 </div>
             </div>
+            {{if .ExercicesSimilaires}}
+            <section class="similaires">
+                <h2>Exercices similaires</h2>
+                <ol class="grille-exercices">
+                    {{range .ExercicesSimilaires}}
+                    <li class="carte-exercice">
+                        <div class="carte-haut">
+                            <span class="categorie">{{.Category.Name}}</span>
+                            {{if index $.ListeFavoris .Id}}
+                        <form action="/favoris/{{.Id}}/supprimer" method="POST">
+                            <input type="hidden" name="retour" value="{{$.UrlActuelle}}">
+                            <button type="submit" aria-label="Retirer des favoris" class="favori-actif"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path>
+                            </svg></button>
+                        </form>
+                        {{else}}
+                        <form action="/favoris" method="POST">
+                            <input type="hidden" name="id" value="{{.Id}}">
+                            <input type="hidden" name="retour" value="{{$.UrlActuelle}}">
+                            <button type="submit" aria-label="Ajouter aux favoris"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path>
+                            </svg></button>
+                        </form>
+                        {{end}}
+                        </div>
+                        <a href="/exercices/{{.Id}}">{{.Name}}</a>
+                        <div class="carte-bas">
+                            {{if .Muscles}}<span class="muscle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c0-6 2-11 6-15l2 2-2 3 3 1c4-2 8 1 8 5 0 3-3 4-6 4H4z"></path><path d="M13 13c1-1 3-1 4 0"></path></svg>{{range $i, $muscle := .Muscles}}{{if $i}}, {{end}}{{$muscle.DisplayName}}{{end}}</span>{{end}}
+                            {{if .Equipments}}<span class="materiel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11"></path><path d="M17.5 6.5v11"></path><path d="M3 9.5v5"></path><path d="M21 9.5v5"></path><path d="M6.5 12h11"></path></svg>{{range $i, $equipement := .Equipments}}{{if $i}}, {{end}}{{$equipement.Name}}{{end}}</span>{{end}}
+                        </div>
+                    </li>
+                    {{end}}
+                </ol>
+            </section>
+            {{end}}
         </main>
         {{template "footer" .}}
     </body>
