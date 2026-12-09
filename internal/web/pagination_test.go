@@ -58,3 +58,46 @@ func TestDecouperPage(t *testing.T) {
 		}
 	}
 }
+
+func TestValiderParPage(t *testing.T) {
+	cas := []struct {
+		nomCas  string
+		entree  string
+		attendu int
+	}{
+		{"valeur autorisée basse", "10", 10},
+		{"valeur autorisée haute", "50", 50},
+		{"nombre non autorisé", "7", 20},
+		{"pas un nombre", "abc", 20},
+		{"vide", "", 20},
+		{"négatif", "-10", 20},
+	}
+	for _, c := range cas {
+		resultat := validerParPage(c.entree)
+		if resultat != c.attendu {
+			t.Errorf("%s Entrée : %q, Résultat : %d, Attendu : %d", c.nomCas, c.entree, resultat, c.attendu)
+		}
+	}
+}
+
+func TestValiderPage(t *testing.T) {
+	cas := []struct {
+		nomCas       string
+		entree       string
+		pagesTotales int
+		attendu      int
+	}{
+		{"page valide", "2", 5, 2},
+		{"dernière page", "5", 5, 5},
+		{"page zéro", "0", 5, 1},
+		{"page négative", "-3", 5, 1},
+		{"page trop grande", "9999", 5, 1},
+		{"pas un nombre", "abc", 5, 1},
+	}
+	for _, c := range cas {
+		resultat := validerPage(c.entree, c.pagesTotales)
+		if resultat != c.attendu {
+			t.Errorf("%s Entrée : %q, Résultat : %d, Attendu : %d", c.entree, c.nomCas, resultat, c.attendu)
+		}
+	}
+}
