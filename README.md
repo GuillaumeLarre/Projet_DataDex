@@ -48,7 +48,7 @@ Le chargement complet des exercices prend quelques secondes au démarrage : le s
 | POST | `/favoris` | Ajoute un exercice aux favoris |
 | POST | `/favoris/{id}/supprimer` | Retire un exercice des favoris |
 | GET | `/apropos` | À propos du projet et FAQ (retour d'expérience) |
-| GET | `/static/…` | Fichiers statiques (CSS) |
+| GET | `/static/…` | Fichiers statiques (CSS), logo et icône d'onglet |
 | GET | toute autre adresse | Page d'erreur 404 |
  
 Chaque page partage le même header et le même footer, définis dans `layout/layout.html`.
@@ -134,6 +134,8 @@ Projet_DataDex/
 ├── template/                Une page HTML par route
 └── static/
     └── style.css            CSS
+    └── logo.png
+    └── favicon.png
 ```
  
 Le fichier `favoris.json` est créé automatiquement au premier ajout. Il est exclu du dépôt par le `.gitignore`.
@@ -160,7 +162,7 @@ Tests manuels des cas limites, réalisés avec le serveur lancé en local (`go r
 | N° | Test | Procédure | Résultat attendu | Résultat |
 |---|---|---|---|---|
 | T05 | Filtre non numérique | Ouvrir `/exercices?categorie=abc` | Page d'erreur **400** | ✅ |
-| T06 | Filtre décimal | Ouvrir `/exercices?muscle=1.5` | Page d'erreur **400** | ✅ Message d'erreur à rendre plus explicite |
+| T06 | Filtre décimal | Ouvrir `/exercices?muscle=1.5` | Page d'erreur **400** | ✅ |
 | T07 | Filtre inexistant | Ouvrir `/exercices?categorie=999` | « Aucun exercice ne correspond » | ✅ |
 | T08 | Recherche sans résultat | Ouvrir `/exercices?q=zzzzz` | « 0 exercice trouvé » et « Aucun exercice ne correspond » | ✅ |
 | T09 | Insensibilité à la casse | Comparer `/exercices?q=SQUAT` et `/exercices?q=squat` | Mêmes résultats | ✅ |
@@ -192,7 +194,7 @@ Tests manuels des cas limites, réalisés avec le serveur lancé en local (`go r
 | T25 | Liste vide | Retirer tous les favoris | Message « Aucun favori pour l'instant » | ✅ |
 | T26 | Persistance | Ajouter un favori, arrêter puis relancer le serveur | Le favori est toujours présent | ✅ |
 | T27 | Fichier absent | Supprimer `favoris.json`, relancer le serveur | Démarrage normal, aucun favori | ✅ |
-| T28 | Fichier vide | Vider `favoris.json`, relancer le serveur | Le serveur démarre et le site fonctionne | ✅ Message `EOF` dans les logs |
+| T28 | Fichier vide | Vider `favoris.json`, relancer le serveur | Le serveur démarre et le site fonctionne | ✅ |
  
 ### Requêtes forgées
  
