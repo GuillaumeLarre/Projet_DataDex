@@ -16,6 +16,8 @@ Projet de groupe réalisé en Go, HTML et CSS, avec la bibliothèque standard de
 | FT2 | Filtres | Trois filtres cumulables : catégorie, muscle principal et matériel. Ils se combinent avec la recherche. Les critères actifs s'affichent sous forme d'étiquettes, chacune retirable d'un clic, sans effacer les autres. |
 | FT3 | Pagination | 10, 20, 30 ou 50 exercices par page, au choix de l'utilisateur (20 par défaut). |
 | FT4 | Favoris | Ajout et retrait d'exercices en favoris. La liste est enregistrée dans un fichier `favoris.json`, commun à tous les visiteurs, et conservée au redémarrage du serveur. |
+| FTX | Exercices similaires (bonus) | Sur la page détail, trois exercices qui travaillent le même muscle principal, pour continuer à parcourir la collection. |
+| FTX | Tests unitaires (bonus) | Des tests écrits avec le package `testing` de la bibliothèque standard, lancés avec `go test ./...`. Ils couvrent la pagination, la recherche, les exercices similaires et la validation des redirections. |
  
 Toute la recherche, le filtrage et la pagination sont faits **côté serveur, en Go**. Le site n'utilise pas de JavaScript pour manipuler les données.
  
@@ -108,7 +110,8 @@ L'API renvoie ses résultats par pages. Le serveur suit le champ `next` de chaqu
 - **Sécurité** : les pages sont générées avec `html/template`, qui échappe automatiquement le contenu. Les descriptions de l'API, au format HTML, sont nettoyées et découpées en paragraphes.
 - **Favoris et accès concurrents** : un verrou (`sync.Mutex`) empêche deux requêtes de modifier la liste des favoris en même temps.
 - **Interface sans JavaScript** : les menus de filtres et la FAQ utilisent les balises HTML `<details>` et `<summary>`.
- 
+ - **Nouvelles tentatives** : si une page de l'API échoue au démarrage (délai dépassé, coupure réseau, erreur du serveur), elle est redemandée jusqu'à trois fois, à une seconde d'intervalle. Les erreurs définitives (404, 401) ne sont pas réessayées.
+
 ---
  
 ## Arborescence
@@ -126,8 +129,11 @@ Projet_DataDex/
 │   └── web/
 │       ├── server.go        Rendu des pages et des erreurs
 │       ├── handlers.go      Handlers des routes
+│       ├── handlers_test.go
 │       ├── filters.go       Recherche et filtres
+│       ├── filters_test.go
 │       ├── pagination.go    Pagination
+│       ├── pagination_test.go
 │       └── favoris.go       Gestion et enregistrement des favoris
 ├── layout/
 │   └── layout.html          Header, footer et en-tête communs
