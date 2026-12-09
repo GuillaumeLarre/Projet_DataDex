@@ -10,25 +10,35 @@ import (
 	"sync"
 )
 
+// Erreur renvoyée quand on retire un exercice qui n'est pas dans les favoris //
 var errFavoriInexistant = errors.New("Favori inexistant")
 
+// ensembleFavoris est la liste des favoris //
+var ensembleFavoris = Favoris{
+	Id: make(map[int]bool),
+}
+
+// Favoris contient les id des favoris, protégés par un verrou pour que deux requêtes ne les modifient pas en même temps //
 type Favoris struct {
 	Id     map[int]bool
 	Verrou sync.Mutex
 }
 
-var ensembleFavoris = Favoris{
-	Id: make(map[int]bool),
-}
+////////////////////////////////////////////////////
+//////////////////// FONCTIONS /////////////////////
+////////////////////////////////////////////////////
 
+// ajouterFavorisStructure ajoute un id aux favoris //
 func ajouterFavorisStructure(id int) {
 	ensembleFavoris.Id[id] = true
 }
 
+// supprimerFavorisStructure retire un id des favoris //
 func supprimerFavorisStructure(id int) {
 	delete(ensembleFavoris.Id, id)
 }
 
+// transformerMapEnSlice renvoie les id des favoris dans une liste //
 func transformerMapEnSlice() []int {
 	listeId := []int{}
 	for id := range ensembleFavoris.Id {
@@ -38,6 +48,7 @@ func transformerMapEnSlice() []int {
 	return listeId
 }
 
+// enregistrementFavoris écrit la liste des id dans favoris.json //
 func enregistrementFavoris(liste []int) error {
 	fichier, err := os.Create("favoris.json")
 	if err != nil {
@@ -51,6 +62,7 @@ func enregistrementFavoris(liste []int) error {
 	return nil
 }
 
+// ajoutEtEnregistrementFavoris ajoute un favori et met à jour le fichier (avec verrou) //
 func ajoutEtEnregistrementFavoris(id int) error {
 	ensembleFavoris.Verrou.Lock()
 	defer ensembleFavoris.Verrou.Unlock()
@@ -59,6 +71,7 @@ func ajoutEtEnregistrementFavoris(id int) error {
 	return enregistrementFavoris(listeId)
 }
 
+// supprimerEnregistrementFavoris retire un favori et met à jour le fichier (avec verrou) //
 func supprimerEnregistrementFavoris(id int) error {
 	ensembleFavoris.Verrou.Lock()
 	defer ensembleFavoris.Verrou.Unlock()
@@ -71,6 +84,7 @@ func supprimerEnregistrementFavoris(id int) error {
 	return enregistrementFavoris(listeId)
 }
 
+// ChargerFavoris lit favoris.json au démarrage du serveur. Un fichier absent ou vide donne une liste vide //
 func ChargerFavoris() error {
 	fichier, err := os.Open("favoris.json")
 	if err != nil {
@@ -94,6 +108,7 @@ func ChargerFavoris() error {
 	return nil
 }
 
+// construireListeFavoris renvoie les exercices favoris dans l'ordre des id //
 func construireListeFavoris() []api.Exercise {
 	ensembleFavoris.Verrou.Lock()
 	defer ensembleFavoris.Verrou.Unlock()
@@ -108,6 +123,7 @@ func construireListeFavoris() []api.Exercise {
 	return listeExercicesFavoris
 }
 
+// construireCopieListeFavoris renvoie une copie des favoris pour que les templates ne lisent pas une liste partagée pendant que d'autres la modifient //
 func construireCopieListeFavoris() map[int]bool {
 	copieFavoris := make(map[int]bool)
 	ensembleFavoris.Verrou.Lock()

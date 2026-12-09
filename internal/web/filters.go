@@ -5,6 +5,11 @@ import (
 	"strings"
 )
 
+////////////////////////////////////////////////////
+//////////////////// FONCTIONS /////////////////////
+////////////////////////////////////////////////////
+
+// filtrerCategorieExercices garde les exercices de la catégorie choisie. 0 veut dire "aucun filtre" //
 func filtrerCategorieExercices(listeExercice []api.Exercise, idCategorie int) []api.Exercise {
 	if idCategorie == 0 {
 		return listeExercice
@@ -18,6 +23,7 @@ func filtrerCategorieExercices(listeExercice []api.Exercise, idCategorie int) []
 	return nouvelleListe
 }
 
+// filtrerMaterielExercices garde les exercices qui utilisent le matériel choisi. 0 veut dire "aucun filtre" //
 func filtrerMaterielExercices(listeExercice []api.Exercise, idEquipement int) []api.Exercise {
 	if idEquipement == 0 {
 		return listeExercice
@@ -34,6 +40,7 @@ func filtrerMaterielExercices(listeExercice []api.Exercise, idEquipement int) []
 	return nouvelleListe
 }
 
+// filtrerMuscleExercices garde les exercices qui utilisent le muscle principal choisi. 0 veut dire "aucun filtre" //
 func filtrerMuscleExercices(listeExercice []api.Exercise, idMuscle int) []api.Exercise {
 	if idMuscle == 0 {
 		return listeExercice
@@ -50,10 +57,12 @@ func filtrerMuscleExercices(listeExercice []api.Exercise, idMuscle int) []api.Ex
 	return nouvelleListe
 }
 
+// contientMot vérifie si le nom contient le mot //
 func contientMot(nom string, mot string) bool {
 	return strings.Contains(strings.ToLower(nom), mot)
 }
 
+// trouverMotNomMuscle indique si le mot apparaît dans le nom d'un des muscles //
 func trouverMotNomMuscle(listeMuscle []api.Muscle, mot string) bool {
 	for i := 0; i < len(listeMuscle); i++ {
 		if contientMot(listeMuscle[i].DisplayName, mot) {
@@ -63,6 +72,7 @@ func trouverMotNomMuscle(listeMuscle []api.Muscle, mot string) bool {
 	return false
 }
 
+// trouverMotNomMateriel indique si le mot apparaît dans le nom d'un de ses matériels //
 func trouverMotNomMateriel(listeMateriel []api.Equipment, mot string) bool {
 	for i := 0; i < len(listeMateriel); i++ {
 		if contientMot(listeMateriel[i].Name, mot) {
@@ -72,10 +82,12 @@ func trouverMotNomMateriel(listeMateriel []api.Equipment, mot string) bool {
 	return false
 }
 
+// rechercheMot indique si le mot apparaît dans le nom, les muscles principaux, secondaires ou le matériel //
 func rechercheMot(exercice api.Exercise, mot string) bool {
 	return contientMot(exercice.Name, mot) || trouverMotNomMuscle(exercice.Muscles, mot) || trouverMotNomMuscle(exercice.MusclesSecondary, mot) || trouverMotNomMateriel(exercice.Equipments, mot)
 }
 
+// rechercheExercice garde les exercices qui contiennent tous les mots du texte. Un texte vide signifie tous les exercices //
 func rechercheExercice(listeExercice []api.Exercise, texte string) []api.Exercise {
 	var nouvelleListe []api.Exercise
 	listeMots := strings.Fields(strings.ToLower(texte))
@@ -97,6 +109,7 @@ func rechercheExercice(listeExercice []api.Exercise, texte string) []api.Exercis
 	return nouvelleListe
 }
 
+// trouverExercicesSimilaires renvoie un nombre d'exercices qui ont le même premier muscle principal (nombre limité par maximum) //
 func trouverExercicesSimilaires(exercice api.Exercise, liste []api.Exercise, maximum int) []api.Exercise {
 	var nouvelleListe []api.Exercise
 	if len(exercice.Muscles) == 0 {

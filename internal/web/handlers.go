@@ -10,10 +10,14 @@ import (
 	"strings"
 )
 
+// Messages d'erreur communs à plusieurs handlers //
 const erreurIdentifiant = "L'identifiant de l'exercice doit être un nombre entier"
 const erreurExercice = "Cet exercice n'existe pas"
+
+// Nombre d'exercices similaires affichés sur la page détail //
 const nombreExercicesSimilaires = 3
 
+// PageExercices contient les données envoyées au template de la liste des exercices //
 type PageExercices struct {
 	ListeExercice            []api.Exercise
 	ListeMateriel            []api.Equipment
@@ -34,6 +38,7 @@ type PageExercices struct {
 	NombreResultats          int
 }
 
+// PageDetail contient les données envoyées au template de la page détail //
 type PageDetail struct {
 	Exercice            api.Exercise
 	UrlActuelle         string
@@ -41,10 +46,12 @@ type PageDetail struct {
 	ExercicesSimilaires []api.Exercise
 }
 
+// PageFavoris contient les données envoyées au template de la page favoris //
 type PageFavoris struct {
 	ListeExercice []api.Exercise
 }
 
+// PageAccueil contient les données envoyées au template de la page d'accueil //
 type PageAccueil struct {
 	NombreExercices  int
 	NombreCategories int
@@ -52,6 +59,11 @@ type PageAccueil struct {
 	NombreMateriel   int
 }
 
+////////////////////////////////////////////////////
+//////////////////// FONCTIONS /////////////////////
+////////////////////////////////////////////////////
+
+// verifierRedirectionValable accepte seulement les adresses internes au site //
 func verifierRedirectionValable(chemin string) bool {
 	_, err := url.Parse(chemin)
 	if err != nil {
@@ -63,6 +75,11 @@ func verifierRedirectionValable(chemin string) bool {
 	return true
 }
 
+///////////////////////////////////////////////////
+//////////////////// HANDLERS /////////////////////
+///////////////////////////////////////////////////
+
+// AfficherListeExercices applique les filtres, la recherche et la pagination, puis affiche la liste //
 func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 	if ErreurChargementExercice != nil {
 		renderAPIError(w, ErreurChargementExercice)
@@ -135,6 +152,7 @@ func AfficherListeExercices(w http.ResponseWriter, r *http.Request) {
 	afficherPage(w, "exercices.html", donnees)
 }
 
+// AjouterFavoris ajoute un exercice aux favoris, puis renvoie vers la page d'origine //
 func AjouterFavoris(w http.ResponseWriter, r *http.Request) {
 	idTexte := r.FormValue("id")
 	redirection := r.FormValue("retour")
@@ -150,7 +168,7 @@ func AjouterFavoris(w http.ResponseWriter, r *http.Request) {
 	}
 	err = ajoutEtEnregistrementFavoris(id)
 	if err != nil {
-		log.Println("Problème enregistrement du favoris :", err)
+		log.Println("Problème d'enregistrement du favori :", err)
 		afficherErreur(w, "Un problème avec notre serveur est survenu", http.StatusInternalServerError)
 		return
 	}
@@ -161,6 +179,7 @@ func AjouterFavoris(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/favoris", http.StatusSeeOther)
 }
 
+// SupprimerFavoris retire un exercice des favoris, puis renvoie vers la page d'origine //
 func SupprimerFavoris(w http.ResponseWriter, r *http.Request) {
 	idTexte := r.PathValue("id")
 	id, err := strconv.Atoi(idTexte)
@@ -175,7 +194,7 @@ func SupprimerFavoris(w http.ResponseWriter, r *http.Request) {
 			afficherErreur(w, "Cet exercice n'est pas dans les favoris", http.StatusNotFound)
 			return
 		}
-		log.Println("Problème de suppression du favoris :", err)
+		log.Println("Problème de suppression du favori :", err)
 		afficherErreur(w, "Un problème avec notre serveur est survenu", http.StatusInternalServerError)
 		return
 	}
@@ -186,6 +205,7 @@ func SupprimerFavoris(w http.ResponseWriter, r *http.Request) {
 	http.Redirect(w, r, "/favoris", http.StatusSeeOther)
 }
 
+// AfficherFavoris affiche la liste des exercices favoris //
 func AfficherFavoris(w http.ResponseWriter, r *http.Request) {
 	if ErreurChargementExercice != nil {
 		renderAPIError(w, ErreurChargementExercice)
@@ -198,6 +218,7 @@ func AfficherFavoris(w http.ResponseWriter, r *http.Request) {
 	afficherPage(w, "favoris.html", donnees)
 }
 
+// AfficherPageDetail affiche un exercice et ses exercices similaires //
 func AfficherPageDetail(w http.ResponseWriter, r *http.Request) {
 	if ErreurChargementExercice != nil {
 		renderAPIError(w, ErreurChargementExercice)
@@ -226,6 +247,7 @@ func AfficherPageDetail(w http.ResponseWriter, r *http.Request) {
 	afficherPage(w, "detail.html", donnees)
 }
 
+// AfficherPageAccueil affiche la page d'accueil avec le nombre de données chargées //
 func AfficherPageAccueil(w http.ResponseWriter, r *http.Request) {
 	if ErreurChargementExercice != nil {
 		renderAPIError(w, ErreurChargementExercice)
@@ -240,10 +262,12 @@ func AfficherPageAccueil(w http.ResponseWriter, r *http.Request) {
 	afficherPage(w, "accueil.html", donnees)
 }
 
+// AfficherPageApropos affiche la page à propos //
 func AfficherPageApropos(w http.ResponseWriter, r *http.Request) {
 	afficherPage(w, "apropos.html", nil)
 }
 
+// AfficherPageIntrouvable affiche l'erreur 404 pour toute adresse sans route //
 func AfficherPageIntrouvable(w http.ResponseWriter, r *http.Request) {
 	afficherErreur(w, "Page introuvable", http.StatusNotFound)
 }
