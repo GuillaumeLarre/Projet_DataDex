@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log"
 	"net"
 	"net/http"
 	"time"
@@ -17,6 +18,8 @@ const UrlExercices = "https://wger.de/api/v2/exerciseinfo/?limit=100"
 const UrlMuscle = "https://wger.de/api/v2/muscle/"
 const UrlEquipment = "https://wger.de/api/v2/equipment/"
 const UrlExerciseCategory = "https://wger.de/api/v2/exercisecategory/"
+const nombreEssais = 3
+const delaisEntreEssais = 1 * time.Second
 
 func IsTimeout(err error) bool {
 	var netErr net.Error
@@ -63,11 +66,32 @@ func recupererDonnees[T any](chemin string) (ApiData[T], error) {
 	return donneesApi, err
 }
 
+func recupererDonneesAvecEssais[T any](chemin string) (ApiData[T], error) {
+	essais := 1
+	var err error
+	var data ApiData[T]
+	for essais <= nombreEssais {
+		data, err = recupererDonnees[T](chemin)
+		if err == nil {
+			return data, err
+		}
+		if errors.Is(err, ErrNotFound) || errors.Is(err, ErrUnauthorized) {
+			return data, err
+		}
+		log.Printf("Tentative n° %d échouée : %v", essais, err)
+		if essais < nombreEssais {
+			time.Sleep(delaisEntreEssais)
+		}
+		essais += 1
+	}
+	return data, err
+}
+
 func ChargerToutesLesDonnees[T any](urlInitiale string) ([]T, error) {
 	var donnees []T
 	url := urlInitiale
 	for url != "" {
-		donneesApi, err := recupererDonnees[T](url)
+		donneesApi, err := recupererDonneesAvecEssais[T](url)
 		if err != nil {
 			return nil, err
 		}
