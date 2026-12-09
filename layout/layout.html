@@ -15,10 +15,10 @@
             <img src="/static/logo.png" width="68" height="68" alt="">
             FIT</span>
         <div class="liens">
-            <a href="/">Accueil</a>
-            <a href="/exercices">Exercices</a>
-            <a href="/favoris">Favoris</a>
-            <a href="/apropos">À propos</a>
+            <a href="/" {{if eq . "accueil"}}aria-current="page"{{end}}>Accueil</a>
+            <a href="/exercices" {{if eq . "exercices"}}aria-current="page"{{end}}>Exercices</a>
+            <a href="/favoris" {{if eq . "favoris"}}aria-current="page"{{end}}>Favoris</a>
+            <a href="/apropos" {{if eq . "apropos"}}aria-current="page"{{end}}>À propos</a>
         </div>
     </nav>
 </header>
