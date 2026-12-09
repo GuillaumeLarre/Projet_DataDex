@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
-        {{template "head-commun" ""}}
+        {{template "head-commun" .}}
         <title>Erreur {{.Code}} — FIT</title>
     </head>
     <body>
-        {{template "header" .}}
+        {{template "header" ""}}
         <main class="erreur">
             <p class="erreur-libelle">Erreur</p>
             <h1 class="erreur-code">{{.Code}}</h1>
